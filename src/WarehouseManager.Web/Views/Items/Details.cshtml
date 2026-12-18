@@ -1,0 +1,17 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W3-02/W3-03 – CRUD kho – mặt hàng – đối tác, kiểm tra mã trùng, layout (tuần 3, nhánh feature/tuan-danh-muc)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model WarehouseManager.Web.Models.Entities.Item
+@{
+    ViewData["Title"] = "Chi tiết mặt hàng";
+}
+<h1>@Model.Code – @Model.Name</h1>
+<dl class="detail-list">
+    <dt>Nhóm hàng</dt><dd>@Model.Category?.Name</dd>
+    <dt>Đơn vị tính</dt><dd>@Model.Unit?.Name</dd>
+    <dt>Tồn tối thiểu</dt><dd>@Model.MinStock.ToString("0.###")</dd>
+    <dt>Trạng thái</dt><dd>@(Model.IsActive ? "Đang dùng" : "Ngừng sử dụng")</dd>
+</dl>
+<a class="btn btn-outline" asp-action="Index">Quay lại danh sách</a>

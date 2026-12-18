@@ -1,0 +1,35 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W3-02/W3-03 – CRUD kho – mặt hàng – đối tác, kiểm tra mã trùng, layout (tuần 3, nhánh feature/tuan-danh-muc)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model WarehouseManager.Web.ViewModels.WarehouseVm
+@{
+    var isEdit = Model.Id != 0;
+    ViewData["Title"] = isEdit ? "Sửa kho" : "Thêm kho";
+}
+<h1>@ViewData["Title"]</h1>
+<form method="post" class="form-grid">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <label asp-for="Code"></label>
+    <input asp-for="Code" maxlength="20" />
+    <span asp-validation-for="Code" class="field-error"></span>
+
+    <label asp-for="Name"></label>
+    <input asp-for="Name" maxlength="150" />
+    <span asp-validation-for="Name" class="field-error"></span>
+
+    <label asp-for="Address"></label>
+    <input asp-for="Address" maxlength="250" />
+    <span asp-validation-for="Address" class="field-error"></span>
+
+    <label asp-for="IsDefault"></label>
+    <input asp-for="IsDefault" type="checkbox" />
+
+    <label asp-for="IsActive"></label>
+    <input asp-for="IsActive" type="checkbox" />
+
+    <partial name="_Form" />
+</form>

@@ -1,0 +1,67 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W4-01 – ba màn hình phiếu nhập, form động nhiều dòng, bộ lọc danh sách (tuần 4, nhánh feature/tuan-nhap)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model WarehouseManager.Web.Models.Entities.Receipt
+@using WarehouseManager.Web.Models.Enums
+@{
+    ViewData["Title"] = "Chi tiết phiếu nhập";
+    var canConfirm = Model.Status == DocumentStatus.Draft || Model.Status == DocumentStatus.Pending;
+}
+<h1>Phiếu nhập @Model.Code</h1>
+
+<div class="doc-meta">
+    <div><span>Ngày nhập</span><strong>@Model.ReceiptDate.ToString("dd/MM/yyyy")</strong></div>
+    <div><span>Kho</span><strong>@Model.Warehouse?.Name</strong></div>
+    <div><span>Nhà cung cấp</span><strong>@(Model.Partner?.Name ?? "—")</strong></div>
+    <div><span>Trạng thái</span><strong>@Model.Status</strong></div>
+    <div><span>Người lập</span><strong>@Model.CreatedBy</strong></div>
+    <div><span>Xác nhận lúc</span><strong>@(Model.ConfirmedAt?.ToString("dd/MM/yyyy HH:mm") ?? "—")</strong></div>
+</div>
+
+<table class="data-table">
+    <thead><tr><th>Mặt hàng</th><th class="num">Số lượng</th><th class="num">Đơn giá</th><th class="num">Thành tiền</th></tr></thead>
+    <tbody>
+    @foreach (var l in Model.Lines)
+    {
+        <tr>
+            <td>@l.Item?.Code – @l.Item?.Name</td>
+            <td class="num">@l.Quantity.ToString("0.###")</td>
+            <td class="num">@l.UnitPrice.ToString("N0")</td>
+            <td class="num">@((l.Quantity * l.UnitPrice).ToString("N0"))</td>
+        </tr>
+    }
+    </tbody>
+    <tfoot>
+        <tr><th colspan="3">Tổng cộng</th><th class="num">@Model.Lines.Sum(l => l.Quantity * l.UnitPrice).ToString("N0") đ</th></tr>
+    </tfoot>
+</table>
+
+@if (!string.IsNullOrWhiteSpace(Model.Note))
+{
+    <p class="note">Ghi chú: @Model.Note</p>
+}
+
+<div class="form-actions">
+    @if (Model.Status == DocumentStatus.Draft)
+    {
+        <a class="btn btn-outline" asp-action="Edit" asp-route-id="@Model.Id">Sửa</a>
+    }
+    @if (canConfirm && (User.IsInRole("Admin") || User.IsInRole("QuanLyKho")))
+    {
+        <form method="post" asp-action="Confirm" asp-route-id="@Model.Id" class="inline">
+            <input type="hidden" name="rowVersion" value="@Convert.ToBase64String(Model.RowVersion)" />
+            <button type="submit" class="btn btn-primary">Xác nhận và cộng tồn</button>
+        </form>
+    }
+    @if (Model.Status != DocumentStatus.Confirmed && Model.Status != DocumentStatus.Cancelled &&
+         (User.IsInRole("Admin") || User.IsInRole("QuanLyKho")))
+    {
+        <form method="post" asp-action="Cancel" asp-route-id="@Model.Id" class="inline"
+              onsubmit="return confirm('Hủy phiếu này?');">
+            <button type="submit" class="btn btn-danger">Hủy phiếu</button>
+        </form>
+    }
+    <a class="btn btn-outline" asp-action="Index">Quay lại</a>
+</div>

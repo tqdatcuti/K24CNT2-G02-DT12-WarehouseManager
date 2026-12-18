@@ -1,0 +1,15 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W4-01 – ba màn hình phiếu nhập, form động nhiều dòng, bộ lọc danh sách (tuần 4, nhánh feature/tuan-nhap)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model WarehouseManager.Web.ViewModels.ReceiptVm
+@{
+    ViewData["Title"] = "Lập phiếu nhập";
+}
+<h1>Lập phiếu nhập</h1>
+<partial name="_FormFields" model="Model" />
+
+@section Scripts {
+    <script src="~/js/lines.js"></script>
+}

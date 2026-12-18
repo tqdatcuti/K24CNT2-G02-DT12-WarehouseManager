@@ -1,0 +1,39 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W3-01 – xác thực cookie, ba vai trò, chặn truy cập trái quyền ở máy chủ (tuần 3, nhánh feature/tuan-xac-thuc)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@page
+@model WarehouseManager.Web.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng nhập – WarehouseManager</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="login-page">
+    <form method="post" class="login-card">
+        <h1>WarehouseManager</h1>
+        <p class="muted">Hệ thống quản lý kho nhập – xuất – tồn</p>
+
+        @if (!string.IsNullOrEmpty(Model.Error))
+        {
+            <div class="alert alert-danger" role="alert">@Model.Error</div>
+        }
+
+        <label for="UserName">Tên đăng nhập</label>
+        <input id="UserName" asp-for="UserName" autocomplete="username" autofocus />
+
+        <label for="Password">Mật khẩu</label>
+        <input id="Password" asp-for="Password" type="password" autocomplete="current-password" />
+
+        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+    </form>
+</body>
+</html>

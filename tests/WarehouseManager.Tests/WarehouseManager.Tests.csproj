@@ -1,0 +1,28 @@
+﻿<!-- ============================================================ -->
+<!-- Người thực hiện: Tống Quang Đạt – MSSV 2410900022 -->
+<!-- Công việc: W1-02 – khởi tạo solution, cấu hình EF Core và layout tối thiểu (tuần 1, nhánh feature/tuan-khoi-tao) -->
+<!-- Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2 -->
+<!-- ============================================================ -->
+
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\WarehouseManager.Web\WarehouseManager.Web.csproj" />
+    <ProjectReference Include="..\..\src\WarehouseManager.Services\WarehouseManager.Services.csproj" />
+  </ItemGroup>
+
+</Project>

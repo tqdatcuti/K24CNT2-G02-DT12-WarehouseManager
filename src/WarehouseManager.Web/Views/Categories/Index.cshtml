@@ -1,0 +1,42 @@
+@*
+    Bổ sung trong bản đầy đủ WarehouseManager-Full.
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model List<WarehouseManager.Web.Models.Entities.Category>
+@{
+    ViewData["Title"] = "Nhóm hàng";
+}
+<div class="page-head">
+    <h1>Danh sách nhóm hàng</h1>
+    @if (User.IsInRole("Admin") || User.IsInRole("QuanLyKho"))
+    {
+        <a class="btn btn-primary" asp-action="Create">Thêm nhóm hàng</a>
+    }
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr><th>Mã</th><th>Tên</th><th>Trạng thái</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Code</td>
+            <td>@c.Name</td>
+            <td>@(c.IsActive ? "Đang dùng" : "Ngừng")</td>
+            <td class="row-actions">
+                @if (User.IsInRole("Admin") || User.IsInRole("QuanLyKho"))
+                {
+                    <a asp-action="Edit" asp-route-id="@c.Id">Sửa</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p class="empty">Chưa có nhóm hàng nào. Bấm “Thêm nhóm hàng” để bắt đầu.</p>
+}

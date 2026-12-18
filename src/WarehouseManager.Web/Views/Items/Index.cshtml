@@ -1,0 +1,51 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W3-02/W3-03 – CRUD kho – mặt hàng – đối tác, kiểm tra mã trùng, layout (tuần 3, nhánh feature/tuan-danh-muc)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model List<WarehouseManager.Web.Models.Entities.Item>
+@{
+    ViewData["Title"] = "Mặt hàng";
+    var categories = ViewBag.CategoryId as SelectList;
+}
+<div class="page-head">
+    <h1>Danh sách mặt hàng</h1>
+    @if (User.IsInRole("Admin") || User.IsInRole("QuanLyKho"))
+    {
+        <a class="btn btn-primary" asp-action="Create">Thêm mặt hàng</a>
+    }
+</div>
+
+<form method="get" class="filter-bar">
+    <input type="search" name="q" value="@ViewBag.Query" placeholder="Mã hoặc tên mặt hàng" />
+    <select name="categoryId" asp-items="categories">
+        <option value="">Tất cả nhóm hàng</option>
+    </select>
+    <button type="submit" class="btn btn-outline">Lọc</button>
+</form>
+
+<table class="data-table">
+    <thead>
+        <tr><th>Mã</th><th>Tên</th><th>Nhóm</th><th>Đơn vị</th><th>Tồn tối thiểu</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var i in Model)
+    {
+        <tr>
+            <td>@i.Code</td>
+            <td>@i.Name</td>
+            <td>@i.Category?.Name</td>
+            <td>@i.Unit?.Name</td>
+            <td class="num">@i.MinStock.ToString("0.###")</td>
+            <td class="row-actions">
+                <a asp-action="Details" asp-route-id="@i.Id">Xem</a>
+                @if (User.IsInRole("Admin") || User.IsInRole("QuanLyKho"))
+                {
+                    <a asp-action="Edit" asp-route-id="@i.Id">Sửa</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

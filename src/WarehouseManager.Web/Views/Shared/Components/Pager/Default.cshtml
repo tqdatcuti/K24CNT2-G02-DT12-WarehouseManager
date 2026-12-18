@@ -1,0 +1,18 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W3-02/W3-03 – CRUD kho – mặt hàng – đối tác, kiểm tra mã trùng, layout (tuần 3, nhánh feature/tuan-danh-muc)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model WarehouseManager.Web.ViewModels.PagerVm
+@if (Model.TotalPages > 1)
+{
+    <nav class="pager" aria-label="Phân trang">
+        @for (var i = 1; i <= Model.TotalPages; i++)
+        {
+            <a class="pager-item @(i == Model.Page ? "active" : "")"
+               asp-action="@Model.Action"
+               asp-route-page="@i"
+               asp-route-q="@Model.Query">@i</a>
+        }
+    </nav>
+}

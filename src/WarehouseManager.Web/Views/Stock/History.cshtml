@@ -1,0 +1,46 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W5-02/W5-03 – IssueService kiểm tra tồn toàn phiếu, màn hình tồn – lịch sử (tuần 5, nhánh feature/tuan-xuat-tong)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model List<WarehouseManager.Services.MovementDto>
+@{
+    ViewData["Title"] = "Lịch sử biến động";
+    var item = ViewBag.Item as WarehouseManager.Web.Models.Entities.Item;
+    var wh = ViewBag.Warehouse as WarehouseManager.Web.Models.Entities.Warehouse;
+}
+<h1>Lịch sử biến động</h1>
+<p class="muted">@item?.Code – @item?.Name | Kho: @wh?.Name</p>
+
+<form method="get" class="filter-bar">
+    <input type="hidden" name="warehouseId" value="@wh?.Id" />
+    <input type="hidden" name="itemId" value="@item?.Id" />
+    <label>Từ ngày <input type="date" name="from" value="@ViewBag.From" /></label>
+    <label>Đến ngày <input type="date" name="to" value="@ViewBag.To" /></label>
+    <button type="submit" class="btn btn-outline">Xem</button>
+</form>
+
+<table class="data-table">
+    <thead>
+        <tr><th>Thời điểm</th><th>Chứng từ</th><th>Loại</th>
+            <th class="num">Thay đổi</th><th class="num">Tồn sau</th><th>Người thực hiện</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var m in Model)
+    {
+        <tr>
+            <td>@m.OccurredAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@m.DocumentCode</td>
+            <td>@m.MovementType</td>
+            <td class="num">@(m.Quantity > 0 ? "+" : "")@m.Quantity.ToString("0.###")</td>
+            <td class="num">@m.BalanceAfter.ToString("0.###")</td>
+            <td>@m.UserName</td>
+        </tr>
+    }
+    </tbody>
+</table>
+@if (!Model.Any())
+{
+    <p class="empty">Chưa có biến động nào trong khoảng thời gian này.</p>
+}
+<a class="btn btn-outline" asp-action="Index" asp-route-warehouseId="@wh?.Id">Quay lại tồn kho</a>

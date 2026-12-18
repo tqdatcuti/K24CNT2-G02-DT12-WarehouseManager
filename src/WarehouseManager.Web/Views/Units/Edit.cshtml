@@ -1,0 +1,23 @@
+@*
+    Bổ sung trong bản đầy đủ WarehouseManager-Full.
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model WarehouseManager.Web.Models.Entities.Unit
+@{
+    ViewData["Title"] = "Sửa đơn vị tính";
+}
+<h1>Sửa đơn vị tính</h1>
+<form method="post" class="form-grid">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <label asp-for="Code"></label>
+    <input asp-for="Code" maxlength="20" />
+    <span asp-validation-for="Code" class="field-error"></span>
+
+    <label asp-for="Name"></label>
+    <input asp-for="Name" maxlength="50" />
+    <span asp-validation-for="Name" class="field-error"></span>
+
+    <partial name="_Form" />
+</form>

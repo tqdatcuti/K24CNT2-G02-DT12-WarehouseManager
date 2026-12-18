@@ -1,0 +1,62 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W6-01/W6-02/W6-04 – kiểm kê, ba báo cáo nhập – xuất – tồn, xuất Excel (tuần 6, nhánh feature/tuan-kiem-ke-bao-cao)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model List<WarehouseManager.Services.ReceiptReportRow>
+@{
+    ViewData["Title"] = "Báo cáo";
+    var issues = ViewBag.Issues as List<WarehouseManager.Services.IssueReportRow> ?? new();
+    var summary = ViewBag.Summary as WarehouseManager.Services.SummaryReport;
+    var warehouses = ViewBag.Warehouses as List<WarehouseManager.Web.Models.Entities.Warehouse>;
+}
+<h1>Báo cáo nhập – xuất – tồn</h1>
+<form method="get" class="filter-bar">
+    <label>Từ <input type="date" name="from" value="@ViewBag.From" /></label>
+    <label>Đến <input type="date" name="to" value="@ViewBag.To" /></label>
+    <select name="warehouseId">
+        <option value="">Tất cả kho</option>
+        @foreach (var w in warehouses ?? new())
+        {
+            <option value="@w.Id" selected="@(ViewBag.WarehouseId == w.Id ? "selected" : null)">@w.Code – @w.Name</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-outline">Xem</button>
+</form>
+
+<div class="cards">
+    <div class="card"><span>Phiếu nhập</span><strong>@summary?.ReceiptCount</strong><small>@summary?.ReceiptQuantity.ToString("N0") đơn vị</small></div>
+    <div class="card"><span>Phiếu xuất</span><strong>@summary?.IssueCount</strong><small>@summary?.IssueQuantity.ToString("N0") đơn vị</small></div>
+    <div class="card"><span>Giá trị nhập</span><strong>@summary?.ReceiptAmount.ToString("N0")</strong><small>đồng</small></div>
+    <div class="card warn"><span>Mặt hàng dưới mức tối thiểu</span><strong>@summary?.LowStockCount</strong><small>cần nhập thêm</small></div>
+</div>
+
+<h2>Nhập kho</h2>
+<a class="btn btn-outline" asp-action="ExportReceipts"
+   asp-route-from="@ViewBag.From" asp-route-to="@ViewBag.To" asp-route-warehouseId="@ViewBag.WarehouseId">Xuất Excel</a>
+<table class="data-table">
+    <thead><tr><th>Số phiếu</th><th>Ngày</th><th>Kho</th><th>Nhà cung cấp</th>
+        <th class="num">Số lượng</th><th class="num">Thành tiền</th></tr></thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr><td>@r.Code</td><td>@r.Date.ToString("dd/MM/yyyy")</td><td>@r.Warehouse</td>
+            <td>@(r.Partner ?? "—")</td><td class="num">@r.TotalQuantity.ToString("0.###")</td>
+            <td class="num">@r.TotalAmount.ToString("N0")</td></tr>
+    }
+    </tbody>
+</table>
+
+<h2>Xuất kho</h2>
+<a class="btn btn-outline" asp-action="ExportIssues"
+   asp-route-from="@ViewBag.From" asp-route-to="@ViewBag.To" asp-route-warehouseId="@ViewBag.WarehouseId">Xuất Excel</a>
+<table class="data-table">
+    <thead><tr><th>Số phiếu</th><th>Ngày</th><th>Kho</th><th>Người nhận</th><th class="num">Số lượng</th></tr></thead>
+    <tbody>
+    @foreach (var r in issues)
+    {
+        <tr><td>@r.Code</td><td>@r.Date.ToString("dd/MM/yyyy")</td><td>@r.Warehouse</td>
+            <td>@r.Recipient</td><td class="num">@r.TotalQuantity.ToString("0.###")</td></tr>
+    }
+    </tbody>
+</table>

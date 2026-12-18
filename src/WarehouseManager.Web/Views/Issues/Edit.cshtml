@@ -1,0 +1,45 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W5-01 – phiếu xuất nhiều dòng, API tồn khả dụng theo kho (tuần 5, nhánh feature/tuan-xuat)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model WarehouseManager.Web.ViewModels.IssueVm
+@{
+    ViewData["Title"] = "Sửa phiếu xuất";
+}
+<h1>Sửa phiếu xuất @Model.Code</h1>
+<form method="post" class="form-grid" id="issue-form">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <label asp-for="Code"></label><input asp-for="Code" maxlength="30" />
+    <label asp-for="IssueDate"></label><input asp-for="IssueDate" type="date" />
+    <label asp-for="WarehouseId"></label>
+    <select asp-for="WarehouseId" asp-items="Model.Warehouses" id="warehouse"></select>
+    <label asp-for="Recipient"></label><input asp-for="Recipient" maxlength="150" />
+    <label asp-for="Purpose"></label><input asp-for="Purpose" maxlength="250" />
+    <label asp-for="Note"></label><textarea asp-for="Note" rows="2" maxlength="500"></textarea>
+
+    <h2>Chi tiết hàng xuất</h2>
+    <table class="line-table" id="lines">
+        <thead><tr><th>Mặt hàng</th><th>Số lượng</th><th>Tồn khả dụng</th><th></th></tr></thead>
+        <tbody>
+        @for (var i = 0; i < Model.Lines.Count; i++)
+        {
+            <tr class="line">
+                <td><select name="Lines[@i].ItemId" asp-items="Model.Items" asp-for="Lines[@i].ItemId" class="item"></select></td>
+                <td><input name="Lines[@i].Quantity" value="@Model.Lines[i].Quantity" type="number" step="0.001" min="0.001" class="qty" /></td>
+                <td class="num available">—</td>
+                <td><button type="button" class="btn-link remove-line">Xóa</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <button type="button" class="btn btn-outline" id="add-line">Thêm dòng</button>
+    <partial name="_Form" />
+</form>
+
+@section Scripts {
+    <script src="~/js/lines.js"></script>
+    <script src="~/js/available.js"></script>
+}

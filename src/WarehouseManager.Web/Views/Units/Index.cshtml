@@ -1,0 +1,41 @@
+@*
+    Bổ sung trong bản đầy đủ WarehouseManager-Full.
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model List<WarehouseManager.Web.Models.Entities.Unit>
+@{
+    ViewData["Title"] = "Đơn vị tính";
+}
+<div class="page-head">
+    <h1>Danh sách đơn vị tính</h1>
+    @if (User.IsInRole("Admin") || User.IsInRole("QuanLyKho"))
+    {
+        <a class="btn btn-primary" asp-action="Create">Thêm đơn vị tính</a>
+    }
+</div>
+
+<table class="data-table">
+    <thead>
+        <tr><th>Mã</th><th>Tên</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.Code</td>
+            <td>@u.Name</td>
+            <td class="row-actions">
+                @if (User.IsInRole("Admin") || User.IsInRole("QuanLyKho"))
+                {
+                    <a asp-action="Edit" asp-route-id="@u.Id">Sửa</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p class="empty">Chưa có đơn vị tính nào. Bấm “Thêm đơn vị tính” để bắt đầu.</p>
+}

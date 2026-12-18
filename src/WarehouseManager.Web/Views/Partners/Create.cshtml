@@ -1,0 +1,31 @@
+@*
+    Bổ sung trong bản đầy đủ WarehouseManager-Full.
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@using WarehouseManager.Web.Models.Entities
+@model WarehouseManager.Web.Models.Entities.Partner
+@{
+    ViewData["Title"] = "Thêm đối tác";
+}
+<h1>Thêm đối tác</h1>
+<form method="post" class="form-grid">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <label asp-for="Name"></label>
+    <input asp-for="Name" maxlength="200" />
+    <span asp-validation-for="Name" class="field-error"></span>
+
+    <label asp-for="Phone"></label>
+    <input asp-for="Phone" maxlength="30" />
+    <span asp-validation-for="Phone" class="field-error"></span>
+
+    <label asp-for="Address"></label>
+    <input asp-for="Address" maxlength="250" />
+    <span asp-validation-for="Address" class="field-error"></span>
+
+    <label asp-for="Kind"></label>
+    <select asp-for="Kind" asp-items="Html.GetEnumSelectList<PartnerKind>()"></select>
+    <span asp-validation-for="Kind" class="field-error"></span>
+
+    <partial name="_Form" />
+</form>

@@ -1,0 +1,15 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W3-01 – xác thực cookie, ba vai trò, chặn truy cập trái quyền ở máy chủ (tuần 3, nhánh feature/tuan-xac-thuc)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@page
+@{
+    ViewData["Title"] = "Không có quyền truy cập";
+}
+<h1>Không có quyền truy cập</h1>
+<p>Tài khoản của bạn không được phép mở chức năng này.</p>
+<p>
+    <a asp-area="Identity" asp-page="/Account/Login">Đăng nhập bằng tài khoản khác</a> hoặc
+    <a asp-controller="Stock" asp-action="Index">về trang chủ</a>.
+</p>

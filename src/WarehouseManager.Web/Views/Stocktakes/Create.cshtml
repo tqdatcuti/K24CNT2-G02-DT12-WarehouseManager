@@ -1,0 +1,29 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W6-01/W6-02/W6-04 – kiểm kê, ba báo cáo nhập – xuất – tồn, xuất Excel (tuần 6, nhánh feature/tuan-kiem-ke-bao-cao)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@using WarehouseManager.Web.Models.Entities
+@{
+    ViewData["Title"] = "Lập phiếu kiểm kê";
+    var warehouses = ViewBag.Warehouses as List<Warehouse> ?? new();
+}
+<h1>Lập phiếu kiểm kê</h1>
+<form method="post" class="form-grid">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <label for="warehouseId">Kho</label>
+    <select id="warehouseId" name="warehouseId" required>
+        <option value="">-- Chọn kho --</option>
+        @foreach (var warehouse in warehouses)
+        {
+            <option value="@warehouse.Id">@warehouse.Code – @warehouse.Name</option>
+        }
+    </select>
+
+    <label for="note">Ghi chú</label>
+    <textarea id="note" name="note" rows="2" maxlength="500"></textarea>
+
+    <p class="muted">Hệ thống chụp số tồn hiện tại của kho để bạn đối chiếu với số đếm thực tế.</p>
+    <partial name="_Form" />
+</form>

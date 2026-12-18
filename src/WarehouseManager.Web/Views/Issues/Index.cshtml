@@ -1,0 +1,45 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W5-01 – phiếu xuất nhiều dòng, API tồn khả dụng theo kho (tuần 5, nhánh feature/tuan-xuat)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model List<WarehouseManager.Web.Models.Entities.Issue>
+@using WarehouseManager.Web.Models.Enums
+@{
+    ViewData["Title"] = "Phiếu xuất";
+}
+<div class="page-head">
+    <h1>Phiếu xuất kho</h1>
+    <a class="btn btn-primary" asp-action="Create">Lập phiếu xuất</a>
+</div>
+
+<form method="get" class="filter-bar">
+    <input type="search" name="q" value="@ViewBag.Query" placeholder="Số phiếu, người nhận" />
+    <select name="status" asp-items="ViewBag.Status"></select>
+    <button type="submit" class="btn btn-outline">Lọc</button>
+</form>
+
+<table class="data-table">
+    <thead>
+        <tr><th>Số phiếu</th><th>Ngày</th><th>Kho</th><th>Người nhận</th>
+            <th class="num">Số dòng</th><th>Trạng thái</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.Code</td>
+            <td>@r.IssueDate.ToString("dd/MM/yyyy")</td>
+            <td>@r.Warehouse?.Name</td>
+            <td>@r.Recipient</td>
+            <td class="num">@r.Lines.Count</td>
+            <td><span class="badge badge-@r.Status.ToString().ToLowerInvariant()">@r.Status</span></td>
+            <td class="row-actions"><a asp-action="Details" asp-route-id="@r.Id">Xem</a></td>
+        </tr>
+    }
+    </tbody>
+</table>
+@if (!Model.Any())
+{
+    <p class="empty">Chưa có phiếu xuất nào.</p>
+}

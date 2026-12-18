@@ -1,0 +1,56 @@
+@*
+    Bổ sung trong bản đầy đủ WarehouseManager-Full.
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@using WarehouseManager.Web.Models.Entities
+@model List<WarehouseManager.Web.Models.Entities.Partner>
+@{
+    ViewData["Title"] = "Đối tác";
+}
+<div class="page-head">
+    <h1>Danh sách đối tác</h1>
+    @if (User.IsInRole("Admin") || User.IsInRole("QuanLyKho"))
+    {
+        <a class="btn btn-primary" asp-action="Create">Thêm đối tác</a>
+    }
+</div>
+
+<form method="get" class="filter-bar">
+    <input type="search" name="q" value="@ViewBag.Query" placeholder="Tìm theo tên hoặc số điện thoại" />
+    <button type="submit" class="btn btn-outline">Tìm</button>
+</form>
+
+<table class="data-table">
+    <thead>
+        <tr><th>Tên</th><th>Điện thoại</th><th>Địa chỉ</th><th>Loại</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.Name</td>
+            <td>@p.Phone</td>
+            <td>@p.Address</td>
+            <td>
+                @(p.Kind switch
+                {
+                    PartnerKind.Supplier => "Nhà cung cấp",
+                    PartnerKind.Customer => "Khách hàng",
+                    _ => "Cả hai"
+                })
+            </td>
+            <td class="row-actions">
+                @if (User.IsInRole("Admin") || User.IsInRole("QuanLyKho"))
+                {
+                    <a asp-action="Edit" asp-route-id="@p.Id">Sửa</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p class="empty">Chưa có đối tác nào. Bấm “Thêm đối tác” để bắt đầu.</p>
+}

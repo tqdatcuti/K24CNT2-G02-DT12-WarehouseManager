@@ -1,0 +1,21 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W7-01/W7-02 – 46 ca kiểm thử, rà soát bảo mật, đóng lỗi mức Cao (tuần 7, nhánh feature/tuan-kiem-thu)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model dynamic
+@* W7-02: nút gửi luôn bị khoá khi đang gửi để tránh xác nhận lặp. *@
+<div class="form-actions">
+    <button type="submit" class="btn btn-primary" data-busy>Lưu</button>
+    <a class="btn btn-outline" href="javascript:history.back()">Huỷ</a>
+</div>
+<script>
+    document.querySelectorAll('form').forEach(function (form) {
+        form.addEventListener('submit', function () {
+            form.querySelectorAll('[data-busy]').forEach(function (b) {
+                b.disabled = true;
+                b.textContent = 'Đang lưu…';
+            });
+        });
+    });
+</script>

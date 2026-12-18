@@ -1,0 +1,11 @@
+﻿<!-- ============================================================ -->
+<!-- Người thực hiện: Lê Gia Bảo – MSSV 2410900009 -->
+<!-- Công việc: W3 – CSS, logo, favicon và trang chủ theo wireframe đã duyệt (tuần 3, nhánh feature/bao-giao-dien) -->
+<!-- Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2 -->
+<!-- ============================================================ -->
+
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1f3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 10 12 3l9 7"/>
+  <path d="M5 9v11h14V9"/>
+  <path d="M9 20v-6h6v6"/>
+</svg>

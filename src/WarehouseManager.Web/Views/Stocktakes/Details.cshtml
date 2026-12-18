@@ -1,0 +1,66 @@
+﻿@*
+    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+    Công việc: W6-01/W6-02/W6-04 – kiểm kê, ba báo cáo nhập – xuất – tồn, xuất Excel (tuần 6, nhánh feature/tuan-kiem-ke-bao-cao)
+    Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+*@
+@model WarehouseManager.Web.Models.Entities.Stocktake
+@using WarehouseManager.Web.Models.Enums
+@{
+    ViewData["Title"] = "Chi tiết kiểm kê";
+    var canEdit = Model.Status == DocumentStatus.Draft;
+    var isManager = User.IsInRole("Admin") || User.IsInRole("QuanLyKho");
+}
+<h1>Phiếu kiểm kê @Model.Code</h1>
+<div class="doc-meta">
+    <div><span>Ngày</span><strong>@Model.StocktakeDate.ToString("dd/MM/yyyy")</strong></div>
+    <div><span>Kho</span><strong>@Model.Warehouse?.Name</strong></div>
+    <div><span>Trạng thái</span><strong>@Model.Status</strong></div>
+    <div><span>Ghi chú</span><strong>@(Model.Note ?? "—")</strong></div>
+</div>
+
+<form method="post" asp-action="SaveActual" asp-route-id="@Model.Id">
+    @Html.AntiForgeryToken()
+    <table class="data-table">
+        <thead>
+            <tr><th>Mặt hàng</th><th class="num">Số hệ thống</th><th class="num">Số thực tế</th>
+                <th class="num">Chênh lệch</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var l in Model.Lines)
+        {
+            <tr>
+                <td>@l.Item?.Code – @l.Item?.Name</td>
+                <td class="num">@l.SystemQty.ToString("0.###")</td>
+                <td class="num">
+                    @if (canEdit)
+                    {
+                        <input type="number" step="0.001" min="0" name="actual[@l.ItemId]"
+                               value="@l.ActualQty.ToString("0.###")" />
+                    }
+                    else
+                    {
+                        @l.ActualQty.ToString("0.###")
+                    }
+                </td>
+                <td class="num @(l.DiffQty == 0 ? "" : "diff")">@l.DiffQty.ToString("+0.###;-0.###;0")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (canEdit)
+    {
+        <label>Lý do chênh lệch</label>
+        <input name="reason" maxlength="250" />
+        <partial name="_Form" />
+    }
+</form>
+
+@if (canEdit && isManager)
+{
+    <form method="post" asp-action="Confirm" asp-route-id="@Model.Id" class="inline"
+          onsubmit="return confirm('Xác nhận kiểm kê và cập nhật tồn?');">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-primary">Xác nhận và điều chỉnh tồn</button>
+    </form>
+}
+<a class="btn btn-outline" asp-action="Index">Quay lại</a>
