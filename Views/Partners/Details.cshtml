@@ -1,4 +1,4 @@
-@model WarehouseManager.Models.Partner
+@model StockKeeper.Models.Partner
 
 <div class="wm-page-head">
     <h1 class="wm-page-title">Chi tiết đối tác: @Model.Name</h1>
@@ -15,8 +15,8 @@
             @{
                 var badgeClass = Model.Kind switch
                 {
-                    WarehouseManager.Models.PartnerKind.Supplier => "wm-badge-primary",
-                    WarehouseManager.Models.PartnerKind.Customer => "wm-badge-success",
+                    StockKeeper.Models.PartnerKind.Supplier => "wm-badge-primary",
+                    StockKeeper.Models.PartnerKind.Customer => "wm-badge-success",
                     _ => "wm-badge-warning"
                 };
             }
@@ -54,7 +54,7 @@
                             <td><a asp-controller="Receipts" asp-action="Details" asp-route-id="@r.Id">@r.Code</a></td>
                             <td>@r.ReceiptDate.ToString("dd/MM/yyyy")</td>
                             <td>@r.Warehouse?.Code</td>
-                            <td><span class="wm-badge wm-badge-@(r.Status == WarehouseManager.Models.DocumentStatus.Confirmed ? "confirmed" : r.Status == WarehouseManager.Models.DocumentStatus.Cancelled ? "cancelled" : "draft")">@r.Status</span></td>
+                            <td><span class="wm-badge wm-badge-@(r.Status == StockKeeper.Models.DocumentStatus.Confirmed ? "confirmed" : r.Status == StockKeeper.Models.DocumentStatus.Cancelled ? "cancelled" : "draft")">@r.Status</span></td>
                         </tr>
                     }
                 </tbody>
@@ -81,7 +81,7 @@
                             <td><a asp-controller="Issues" asp-action="Details" asp-route-id="@i.Id">@i.Code</a></td>
                             <td>@i.IssueDate.ToString("dd/MM/yyyy")</td>
                             <td>@i.Warehouse?.Code</td>
-                            <td><span class="wm-badge wm-badge-@(i.Status == WarehouseManager.Models.DocumentStatus.Confirmed ? "confirmed" : i.Status == WarehouseManager.Models.DocumentStatus.Cancelled ? "cancelled" : "draft")">@i.Status</span></td>
+                            <td><span class="wm-badge wm-badge-@(i.Status == StockKeeper.Models.DocumentStatus.Confirmed ? "confirmed" : i.Status == StockKeeper.Models.DocumentStatus.Cancelled ? "cancelled" : "draft")">@i.Status</span></td>
                         </tr>
                     }
                 </tbody>

@@ -1,16 +1,16 @@
 // ============================================================
 // Người thực hiện: Tống Quang Đạt – MSSV 2410900022
-// Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+// Đề tài DT12 StockKeeper – Nhóm 02 – K24CNT2
 // ============================================================
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using WarehouseManager.Models;
+using StockKeeper.Models;
 
-namespace WarehouseManager.Data;
+namespace StockKeeper.Data;
 
-public class WarehouseDbContext(DbContextOptions<WarehouseDbContext> options) : IdentityDbContext<IdentityUser, IdentityRole, string>(options)
+public class StockKeeperDbContext(DbContextOptions<StockKeeperDbContext> options) : IdentityDbContext<IdentityUser, IdentityRole, string>(options)
 {
     public DbSet<Warehouse> Warehouses => Set<Warehouse>();
     public DbSet<Category> Categories => Set<Category>();

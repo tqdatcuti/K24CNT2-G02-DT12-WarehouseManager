@@ -1,15 +1,15 @@
 // ============================================================
 // Người thực hiện: Tống Quang Đạt – MSSV 2410900022
-// Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+// Đề tài DT12 StockKeeper – Nhóm 02 – K24CNT2
 // ============================================================
 
 using Microsoft.EntityFrameworkCore;
-using WarehouseManager.Data;
-using WarehouseManager.Models;
+using StockKeeper.Data;
+using StockKeeper.Models;
 
-namespace WarehouseManager.Services;
+namespace StockKeeper.Services;
 
-public class StockQueryService(WarehouseDbContext db)
+public class StockQueryService(StockKeeperDbContext db)
 {
     public record StockDto(int WarehouseId, string WarehouseCode, string WarehouseName,
         int ItemId, string ItemCode, string ItemName, string UnitName,

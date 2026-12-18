@@ -1,15 +1,15 @@
 // ============================================================
 // Người thực hiện: Tống Quang Đạt – MSSV 2410900022
-// Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+// Đề tài DT12 StockKeeper – Nhóm 02 – K24CNT2
 // ============================================================
 
 using Microsoft.EntityFrameworkCore;
-using WarehouseManager.Data;
-using WarehouseManager.Models;
+using StockKeeper.Data;
+using StockKeeper.Models;
 
-namespace WarehouseManager.Services;
+namespace StockKeeper.Services;
 
-public class StockLedger(WarehouseDbContext db)
+public class StockLedger(StockKeeperDbContext db)
 {
     public async Task<Inventory> GetOrCreateInventory(int warehouseId, int itemId)
     {

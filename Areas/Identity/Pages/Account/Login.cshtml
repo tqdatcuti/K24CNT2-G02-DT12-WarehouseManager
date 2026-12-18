@@ -1,9 +1,9 @@
 @* ============================================================
-   WarehouseManager - Trang đăng nhập
+   StockKeeper - Trang đăng nhập
    Người thực hiện: Tống Quang Đạt – MSSV 2410900022
    ============================================================ *@
 @page
-@model WarehouseManager.Areas.Identity.Pages.Account.LoginModel
+@model StockKeeper.Areas.Identity.Pages.Account.LoginModel
 
 @{
     ViewData["Title"] = "Đăng nhập";
@@ -14,7 +14,7 @@
         <div class="wm-login-header">
             <div class="wm-login-logo"><i class="bi bi-boxes"></i></div>
             <h1 class="wm-login-title">Đăng nhập</h1>
-            <p class="wm-login-subtitle">Hệ thống quản lý kho WarehouseManager</p>
+            <p class="wm-login-subtitle">Hệ thống quản lý kho StockKeeper</p>
         </div>
 
         <form id="account" method="post" asp-route-returnUrl="@Model.ReturnUrl">

@@ -3,20 +3,17 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using WarehouseManager.Data;
+using StockKeeper.Data;
 
 #nullable disable
 
-namespace WarehouseManager.Migrations
+namespace StockKeeper.Migrations
 {
-    [DbContext(typeof(WarehouseDbContext))]
-    [Migration("20261218142627_Init")]
-    partial class Init
+    [DbContext(typeof(StockKeeperDbContext))]
+    partial class StockKeeperDbContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -227,7 +224,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("UserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Category", b =>
+            modelBuilder.Entity("StockKeeper.Models.Category", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -257,7 +254,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Inventory", b =>
+            modelBuilder.Entity("StockKeeper.Models.Inventory", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -295,7 +292,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("Inventories");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Issue", b =>
+            modelBuilder.Entity("StockKeeper.Models.Issue", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -351,7 +348,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("Issues");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.IssueLine", b =>
+            modelBuilder.Entity("StockKeeper.Models.IssueLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -378,7 +375,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("IssueLines");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Item", b =>
+            modelBuilder.Entity("StockKeeper.Models.Item", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -421,7 +418,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("Items");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Partner", b =>
+            modelBuilder.Entity("StockKeeper.Models.Partner", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -454,7 +451,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("Partners");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Receipt", b =>
+            modelBuilder.Entity("StockKeeper.Models.Receipt", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -510,7 +507,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("Receipts");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.ReceiptLine", b =>
+            modelBuilder.Entity("StockKeeper.Models.ReceiptLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -541,7 +538,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("ReceiptLines");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.StockMovement", b =>
+            modelBuilder.Entity("StockKeeper.Models.StockMovement", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -593,7 +590,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("StockMovements");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Stocktake", b =>
+            modelBuilder.Entity("StockKeeper.Models.Stocktake", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -644,7 +641,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("Stocktakes");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.StocktakeLine", b =>
+            modelBuilder.Entity("StockKeeper.Models.StocktakeLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -675,7 +672,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("StocktakeLines");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Transfer", b =>
+            modelBuilder.Entity("StockKeeper.Models.Transfer", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -731,7 +728,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("Transfers");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.TransferLine", b =>
+            modelBuilder.Entity("StockKeeper.Models.TransferLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -758,7 +755,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("TransferLines");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Unit", b =>
+            modelBuilder.Entity("StockKeeper.Models.Unit", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -784,7 +781,7 @@ namespace WarehouseManager.Migrations
                     b.ToTable("Units");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Warehouse", b =>
+            modelBuilder.Entity("StockKeeper.Models.Warehouse", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -871,15 +868,15 @@ namespace WarehouseManager.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Inventory", b =>
+            modelBuilder.Entity("StockKeeper.Models.Inventory", b =>
                 {
-                    b.HasOne("WarehouseManager.Models.Item", "Item")
+                    b.HasOne("StockKeeper.Models.Item", "Item")
                         .WithMany("Inventories")
                         .HasForeignKey("ItemId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("WarehouseManager.Models.Warehouse", "Warehouse")
+                    b.HasOne("StockKeeper.Models.Warehouse", "Warehouse")
                         .WithMany("Inventories")
                         .HasForeignKey("WarehouseId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -890,14 +887,14 @@ namespace WarehouseManager.Migrations
                     b.Navigation("Warehouse");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Issue", b =>
+            modelBuilder.Entity("StockKeeper.Models.Issue", b =>
                 {
-                    b.HasOne("WarehouseManager.Models.Partner", "Partner")
+                    b.HasOne("StockKeeper.Models.Partner", "Partner")
                         .WithMany("Issues")
                         .HasForeignKey("PartnerId")
                         .OnDelete(DeleteBehavior.SetNull);
 
-                    b.HasOne("WarehouseManager.Models.Warehouse", "Warehouse")
+                    b.HasOne("StockKeeper.Models.Warehouse", "Warehouse")
                         .WithMany("Issues")
                         .HasForeignKey("WarehouseId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -908,15 +905,15 @@ namespace WarehouseManager.Migrations
                     b.Navigation("Warehouse");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.IssueLine", b =>
+            modelBuilder.Entity("StockKeeper.Models.IssueLine", b =>
                 {
-                    b.HasOne("WarehouseManager.Models.Issue", "Issue")
+                    b.HasOne("StockKeeper.Models.Issue", "Issue")
                         .WithMany("Lines")
                         .HasForeignKey("IssueId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("WarehouseManager.Models.Item", "Item")
+                    b.HasOne("StockKeeper.Models.Item", "Item")
                         .WithMany("IssueLines")
                         .HasForeignKey("ItemId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -927,15 +924,15 @@ namespace WarehouseManager.Migrations
                     b.Navigation("Item");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Item", b =>
+            modelBuilder.Entity("StockKeeper.Models.Item", b =>
                 {
-                    b.HasOne("WarehouseManager.Models.Category", "Category")
+                    b.HasOne("StockKeeper.Models.Category", "Category")
                         .WithMany("Items")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("WarehouseManager.Models.Unit", "Unit")
+                    b.HasOne("StockKeeper.Models.Unit", "Unit")
                         .WithMany("Items")
                         .HasForeignKey("UnitId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -946,14 +943,14 @@ namespace WarehouseManager.Migrations
                     b.Navigation("Unit");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Receipt", b =>
+            modelBuilder.Entity("StockKeeper.Models.Receipt", b =>
                 {
-                    b.HasOne("WarehouseManager.Models.Partner", "Partner")
+                    b.HasOne("StockKeeper.Models.Partner", "Partner")
                         .WithMany("Receipts")
                         .HasForeignKey("PartnerId")
                         .OnDelete(DeleteBehavior.SetNull);
 
-                    b.HasOne("WarehouseManager.Models.Warehouse", "Warehouse")
+                    b.HasOne("StockKeeper.Models.Warehouse", "Warehouse")
                         .WithMany("Receipts")
                         .HasForeignKey("WarehouseId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -964,15 +961,15 @@ namespace WarehouseManager.Migrations
                     b.Navigation("Warehouse");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.ReceiptLine", b =>
+            modelBuilder.Entity("StockKeeper.Models.ReceiptLine", b =>
                 {
-                    b.HasOne("WarehouseManager.Models.Item", "Item")
+                    b.HasOne("StockKeeper.Models.Item", "Item")
                         .WithMany("ReceiptLines")
                         .HasForeignKey("ItemId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("WarehouseManager.Models.Receipt", "Receipt")
+                    b.HasOne("StockKeeper.Models.Receipt", "Receipt")
                         .WithMany("Lines")
                         .HasForeignKey("ReceiptId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -983,9 +980,9 @@ namespace WarehouseManager.Migrations
                     b.Navigation("Receipt");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.StockMovement", b =>
+            modelBuilder.Entity("StockKeeper.Models.StockMovement", b =>
                 {
-                    b.HasOne("WarehouseManager.Models.Inventory", "Inventory")
+                    b.HasOne("StockKeeper.Models.Inventory", "Inventory")
                         .WithMany("Movements")
                         .HasForeignKey("InventoryId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -994,9 +991,9 @@ namespace WarehouseManager.Migrations
                     b.Navigation("Inventory");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Stocktake", b =>
+            modelBuilder.Entity("StockKeeper.Models.Stocktake", b =>
                 {
-                    b.HasOne("WarehouseManager.Models.Warehouse", "Warehouse")
+                    b.HasOne("StockKeeper.Models.Warehouse", "Warehouse")
                         .WithMany("Stocktakes")
                         .HasForeignKey("WarehouseId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1005,15 +1002,15 @@ namespace WarehouseManager.Migrations
                     b.Navigation("Warehouse");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.StocktakeLine", b =>
+            modelBuilder.Entity("StockKeeper.Models.StocktakeLine", b =>
                 {
-                    b.HasOne("WarehouseManager.Models.Item", "Item")
+                    b.HasOne("StockKeeper.Models.Item", "Item")
                         .WithMany("StocktakeLines")
                         .HasForeignKey("ItemId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("WarehouseManager.Models.Stocktake", "Stocktake")
+                    b.HasOne("StockKeeper.Models.Stocktake", "Stocktake")
                         .WithMany("Lines")
                         .HasForeignKey("StocktakeId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1024,15 +1021,15 @@ namespace WarehouseManager.Migrations
                     b.Navigation("Stocktake");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Transfer", b =>
+            modelBuilder.Entity("StockKeeper.Models.Transfer", b =>
                 {
-                    b.HasOne("WarehouseManager.Models.Warehouse", "FromWarehouse")
+                    b.HasOne("StockKeeper.Models.Warehouse", "FromWarehouse")
                         .WithMany("TransfersOut")
                         .HasForeignKey("FromWarehouseId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("WarehouseManager.Models.Warehouse", "ToWarehouse")
+                    b.HasOne("StockKeeper.Models.Warehouse", "ToWarehouse")
                         .WithMany("TransfersIn")
                         .HasForeignKey("ToWarehouseId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1043,15 +1040,15 @@ namespace WarehouseManager.Migrations
                     b.Navigation("ToWarehouse");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.TransferLine", b =>
+            modelBuilder.Entity("StockKeeper.Models.TransferLine", b =>
                 {
-                    b.HasOne("WarehouseManager.Models.Item", "Item")
+                    b.HasOne("StockKeeper.Models.Item", "Item")
                         .WithMany("TransferLines")
                         .HasForeignKey("ItemId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("WarehouseManager.Models.Transfer", "Transfer")
+                    b.HasOne("StockKeeper.Models.Transfer", "Transfer")
                         .WithMany("Lines")
                         .HasForeignKey("TransferId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1062,22 +1059,22 @@ namespace WarehouseManager.Migrations
                     b.Navigation("Transfer");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Category", b =>
+            modelBuilder.Entity("StockKeeper.Models.Category", b =>
                 {
                     b.Navigation("Items");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Inventory", b =>
+            modelBuilder.Entity("StockKeeper.Models.Inventory", b =>
                 {
                     b.Navigation("Movements");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Issue", b =>
+            modelBuilder.Entity("StockKeeper.Models.Issue", b =>
                 {
                     b.Navigation("Lines");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Item", b =>
+            modelBuilder.Entity("StockKeeper.Models.Item", b =>
                 {
                     b.Navigation("Inventories");
 
@@ -1090,34 +1087,34 @@ namespace WarehouseManager.Migrations
                     b.Navigation("TransferLines");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Partner", b =>
+            modelBuilder.Entity("StockKeeper.Models.Partner", b =>
                 {
                     b.Navigation("Issues");
 
                     b.Navigation("Receipts");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Receipt", b =>
+            modelBuilder.Entity("StockKeeper.Models.Receipt", b =>
                 {
                     b.Navigation("Lines");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Stocktake", b =>
+            modelBuilder.Entity("StockKeeper.Models.Stocktake", b =>
                 {
                     b.Navigation("Lines");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Transfer", b =>
+            modelBuilder.Entity("StockKeeper.Models.Transfer", b =>
                 {
                     b.Navigation("Lines");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Unit", b =>
+            modelBuilder.Entity("StockKeeper.Models.Unit", b =>
                 {
                     b.Navigation("Items");
                 });
 
-            modelBuilder.Entity("WarehouseManager.Models.Warehouse", b =>
+            modelBuilder.Entity("StockKeeper.Models.Warehouse", b =>
                 {
                     b.Navigation("Inventories");
 

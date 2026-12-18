@@ -1,20 +1,20 @@
-@model WarehouseManager.Models.Transfer
+@model StockKeeper.Models.Transfer
 
 <div class="wm-page-head">
     <h1 class="wm-page-title">Chi tiết điều chuyển: @Model.Code</h1>
     <div class="wm-d-flex wm-gap-2">
         <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-arrow-left"></i> Quay lại</a>
-        @if (Model.Status == WarehouseManager.Models.DocumentStatus.Draft && (User.IsInRole("Admin") || User.IsInRole("QuanLyKho") || User.IsInRole("NhanVienKho")))
+        @if (Model.Status == StockKeeper.Models.DocumentStatus.Draft && (User.IsInRole("Admin") || User.IsInRole("QuanLyKho") || User.IsInRole("NhanVienKho")))
         {
             <a class="wm-btn-primary" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil"></i> Sửa</a>
         }
-        @if (Model.Status == WarehouseManager.Models.DocumentStatus.Draft && (User.IsInRole("Admin") || User.IsInRole("QuanLyKho")))
+        @if (Model.Status == StockKeeper.Models.DocumentStatus.Draft && (User.IsInRole("Admin") || User.IsInRole("QuanLyKho")))
         {
             <form method="post" asp-action="Confirm" asp-route-id="@Model.Id" class="d-inline" onsubmit="return confirm('Xác nhận phiếu này?');">
                 <button type="submit" class="wm-btn-primary"><i class="bi bi-check-circle"></i> Xác nhận</button>
             </form>
         }
-        @if (Model.Status == WarehouseManager.Models.DocumentStatus.Confirmed && (User.IsInRole("Admin") || User.IsInRole("QuanLyKho")))
+        @if (Model.Status == StockKeeper.Models.DocumentStatus.Confirmed && (User.IsInRole("Admin") || User.IsInRole("QuanLyKho")))
         {
             <form method="post" asp-action="Cancel" asp-route-id="@Model.Id" class="d-inline" onsubmit="return confirm('Hủy phiếu này?');">
                 <button type="submit" class="wm-btn-ghost wm-text-warning"><i class="bi bi-x-circle"></i> Hủy</button>
@@ -42,9 +42,9 @@
             @{
                 var badgeClass = Model.Status switch
                 {
-                    WarehouseManager.Models.DocumentStatus.Draft => "wm-badge-draft",
-                    WarehouseManager.Models.DocumentStatus.Pending => "wm-badge-pending",
-                    WarehouseManager.Models.DocumentStatus.Confirmed => "wm-badge-confirmed",
+                    StockKeeper.Models.DocumentStatus.Draft => "wm-badge-draft",
+                    StockKeeper.Models.DocumentStatus.Pending => "wm-badge-pending",
+                    StockKeeper.Models.DocumentStatus.Confirmed => "wm-badge-confirmed",
                     _ => "wm-badge-cancelled"
                 };
             }

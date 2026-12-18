@@ -1,4 +1,4 @@
-@model List<WarehouseManager.Services.StockQueryService.MovementDto>
+@model List<StockKeeper.Services.StockQueryService.MovementDto>
 
 <div class="wm-page-head">
     <h1 class="wm-page-title">Nhật ký tồn kho</h1>
@@ -40,8 +40,8 @@
             {
                 var badgeClass = m.Type switch
                 {
-                    WarehouseManager.Models.MovementType.In => "wm-badge-success",
-                    WarehouseManager.Models.MovementType.Out => "wm-badge-danger",
+                    StockKeeper.Models.MovementType.In => "wm-badge-success",
+                    StockKeeper.Models.MovementType.Out => "wm-badge-danger",
                     _ => "wm-badge-warning"
                 };
                 <tr>

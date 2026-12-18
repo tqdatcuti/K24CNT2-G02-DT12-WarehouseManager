@@ -1,15 +1,15 @@
 // ============================================================
 // Người thực hiện: Tống Quang Đạt – MSSV 2410900022
-// Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+// Đề tài DT12 StockKeeper – Nhóm 02 – K24CNT2
 // ============================================================
 
 using Microsoft.EntityFrameworkCore;
-using WarehouseManager.Data;
-using WarehouseManager.Models;
+using StockKeeper.Data;
+using StockKeeper.Models;
 
-namespace WarehouseManager.Services;
+namespace StockKeeper.Services;
 
-public class TransferService(WarehouseDbContext db, StockLedger ledger)
+public class TransferService(StockKeeperDbContext db, StockLedger ledger)
 {
     public Task<List<Transfer>> GetAllAsync(DateTime? from, DateTime? to, DocumentStatus? status, int? fromWarehouseId, int? toWarehouseId, string? search)
     {

@@ -1,6 +1,6 @@
 // ============================================================
 // Người thực hiện: Tống Quang Đạt – MSSV 2410900022
-// Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+// Đề tài DT12 StockKeeper – Nhóm 02 – K24CNT2
 // ============================================================
 
 using Microsoft.AspNetCore.Authorization;
@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace WarehouseManager.Controllers;
+namespace StockKeeper.Controllers;
 
 [Authorize(Roles = "Admin")]
 public class UsersController(UserManager<IdentityUser> userMgr, RoleManager<IdentityRole> roleMgr) : Controller

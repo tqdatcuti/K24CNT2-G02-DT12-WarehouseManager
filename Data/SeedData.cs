@@ -1,21 +1,21 @@
 // ============================================================
 // Người thực hiện: Tống Quang Đạt – MSSV 2410900022
-// Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+// Đề tài DT12 StockKeeper – Nhóm 02 – K24CNT2
 // ============================================================
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using WarehouseManager.Data;
-using WarehouseManager.Models;
+using StockKeeper.Data;
+using StockKeeper.Models;
 
-namespace WarehouseManager.Data;
+namespace StockKeeper.Data;
 
 public static class SeedData
 {
     public static async Task Initialize(IServiceProvider services)
     {
         using var scope = services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<WarehouseDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<StockKeeperDbContext>();
         var userMgr = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
         var roleMgr = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 

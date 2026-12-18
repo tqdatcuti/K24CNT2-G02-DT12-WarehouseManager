@@ -1,11 +1,11 @@
 // ============================================================
 // Người thực hiện: Tống Quang Đạt – MSSV 2410900022
-// Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+// Đề tài DT12 StockKeeper – Nhóm 02 – K24CNT2
 // ============================================================
 
 using System.ComponentModel.DataAnnotations;
 
-namespace WarehouseManager.Models;
+namespace StockKeeper.Models;
 
 public class Issue
 {

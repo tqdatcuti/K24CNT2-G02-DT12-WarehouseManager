@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace WarehouseManager.Migrations
+namespace StockKeeper.Migrations
 {
     /// <inheritdoc />
     public partial class Init : Migration

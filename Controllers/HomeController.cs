@@ -1,20 +1,20 @@
 // ============================================================
 // Người thực hiện: Tống Quang Đạt – MSSV 2410900022
-// Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+// Đề tài DT12 StockKeeper – Nhóm 02 – K24CNT2
 // ============================================================
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using WarehouseManager.Data;
-using WarehouseManager.Models;
-using WarehouseManager.Services;
+using StockKeeper.Data;
+using StockKeeper.Models;
+using StockKeeper.Services;
 
 
-namespace WarehouseManager.Controllers;
+namespace StockKeeper.Controllers;
 
 [Authorize]
-public class HomeController(WarehouseDbContext db, ReportService reportService) : Controller
+public class HomeController(StockKeeperDbContext db, ReportService reportService) : Controller
 {
     public async Task<IActionResult> Index()
     {

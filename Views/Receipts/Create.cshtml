@@ -1,4 +1,4 @@
-@model WarehouseManager.Models.Receipt
+@model StockKeeper.Models.Receipt
 
 <div class="wm-page-head">
     <h1 class="wm-page-title">Tạo phiếu nhập kho</h1>
@@ -78,7 +78,7 @@
 </form>
 
 <script>
-    const items = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(((System.Collections.Generic.IEnumerable<WarehouseManager.Models.Item>)ViewBag.Items).Select(i => new { id = i.Id, code = i.Code, name = i.Name, unitName = i.Unit != null ? i.Unit.Name : "" })));
+    const items = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(((System.Collections.Generic.IEnumerable<StockKeeper.Models.Item>)ViewBag.Items).Select(i => new { id = i.Id, code = i.Code, name = i.Name, unitName = i.Unit != null ? i.Unit.Name : "" })));
     let lineIndex = 0;
 
     function addLine(itemId = null, qty = 0, price = 0) {

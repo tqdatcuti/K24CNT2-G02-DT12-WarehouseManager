@@ -1,5 +1,5 @@
 <!-- Người thực hiện: Tống Quang Đạt – MSSV 2410900022 -->
-# WarehouseManager – DT12
+# StockKeeper – DT12
 
 Hệ thống quản lý kho Nhập - Xuất - Tồn, Điều chuyển, Kiểm kê. Đề tài DT12, lớp K24CNT2, nhóm 02.
 
@@ -16,7 +16,7 @@ Hệ thống quản lý kho Nhập - Xuất - Tồn, Điều chuyển, Kiểm k�
 
 ## Cấu trúc thư mục
 ```
-WarehouseManager-Full/
+StockKeeper-Full/
 ├── Areas/Identity/Pages/     # Identity UI (Login, Register, etc.)
 ├── Controllers/              # MVC Controllers
 ├── Data/                     # DbContext, SeedData
@@ -30,7 +30,7 @@ WarehouseManager-Full/
 │   ├── lib/                  # bootstrap, jquery, validation (local)
 │   └── uploads/              # Uploaded files
 ├── Program.cs                # App entry point
-├── WarehouseManager.csproj   # Project file
+├── StockKeeper.csproj   # Project file
 └── appsettings.json          # Configuration
 ```
 
@@ -52,14 +52,14 @@ WarehouseManager-Full/
 
 ### Chạy ứng dụng
 ```powershell
-git clone https://github.com/tqdatcuti/K24CNT2-G02-DT12-WarehouseManager.git
-cd K24CNT2-G02-DT12-WarehouseManager
+git clone https://github.com/tqdatcuti/K24CNT2-G02-DT12-StockKeeper.git
+cd K24CNT2-G02-DT12-StockKeeper
 dotnet restore
 dotnet ef database update
 dotnet run --launch-profile https
 ```
 
-- `appsettings.json` đã cấu hình sẵn kết nối `.\SQLEXPRESS` (Windows Authentication, database `WarehouseManagerDB`) — không cần copy file cấu hình.
+- `appsettings.json` đã cấu hình sẵn kết nối `.\SQLEXPRESS` (Windows Authentication, database `StockKeeperDB`) — không cần copy file cấu hình.
 - Dùng profile `http` nếu máy không có chứng chỉ dev: `dotnet run --launch-profile http` (mặc định http://localhost:5000, https://localhost:7000).
 - Ứng dụng tự tạo database + seed dữ liệu mẫu ở lần chạy đầu (migration đã có sẵn trong thư mục `Migrations/`).
 

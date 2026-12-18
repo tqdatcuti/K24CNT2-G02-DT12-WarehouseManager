@@ -47,7 +47,7 @@
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;">
     <div class="wm-card">
         <h3 style="margin: 0 0 1rem; font-size: 1rem; font-weight: 600;">Mặt hàng biến động nhiều nhất tháng này</h3>
-        @if (ViewBag.TopItems is List<WarehouseManager.Services.ReportService.TopItemRow> topItems && topItems.Count > 0)
+        @if (ViewBag.TopItems is List<StockKeeper.Services.ReportService.TopItemRow> topItems && topItems.Count > 0)
         {
             <div class="wm-table-wrap">
                 <table class="wm-table">
@@ -83,7 +83,7 @@
 
     <div class="wm-card">
         <h3 style="margin: 0 0 1rem; font-size: 1rem; font-weight: 600;">Cảnh báo tồn kho thấp (Top 5)</h3>
-        @if (ViewBag.LowStockItems is List<WarehouseManager.Services.ReportService.LowStockRow> lowStock && lowStock.Count > 0)
+        @if (ViewBag.LowStockItems is List<StockKeeper.Services.ReportService.LowStockRow> lowStock && lowStock.Count > 0)
         {
             <div class="wm-table-wrap">
                 <table class="wm-table">

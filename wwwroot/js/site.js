@@ -1,5 +1,5 @@
 // ============================================================
-// WarehouseManager - Site JavaScript
+// StockKeeper - Site JavaScript
 // Người thực hiện: Tống Quang Đạt – MSSV 2410900022
 // ============================================================
 

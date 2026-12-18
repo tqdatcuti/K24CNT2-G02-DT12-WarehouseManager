@@ -1,4 +1,4 @@
-@model List<WarehouseManager.Services.ReportService.TransferSummaryRow>
+@model List<StockKeeper.Services.ReportService.TransferSummaryRow>
 
 <div class="wm-page-head">
     <h1 class="wm-page-title">Báo cáo Điều chuyển kho</h1>
@@ -34,7 +34,7 @@
         </select>
         <select name="status" class="form-select" style="width: auto;">
             <option value="">Tất cả</option>
-            @foreach (var s in Enum.GetValues<WarehouseManager.Models.DocumentStatus>())
+            @foreach (var s in Enum.GetValues<StockKeeper.Models.DocumentStatus>())
             {
                 <option value="@((int)s)" selected="@(ViewBag.Status == s)">@s</option>
             }
@@ -61,9 +61,9 @@
             {
                 var badgeClass = t.Status switch
                 {
-                    WarehouseManager.Models.DocumentStatus.Draft => "wm-badge-draft",
-                    WarehouseManager.Models.DocumentStatus.Pending => "wm-badge-pending",
-                    WarehouseManager.Models.DocumentStatus.Confirmed => "wm-badge-confirmed",
+                    StockKeeper.Models.DocumentStatus.Draft => "wm-badge-draft",
+                    StockKeeper.Models.DocumentStatus.Pending => "wm-badge-pending",
+                    StockKeeper.Models.DocumentStatus.Confirmed => "wm-badge-confirmed",
                     _ => "wm-badge-cancelled"
                 };
                 <tr>

@@ -1,4 +1,4 @@
-@model List<WarehouseManager.Models.Partner>
+@model List<StockKeeper.Models.Partner>
 
 <div class="wm-page-head">
     <h1 class="wm-page-title">Quản lý đối tác</h1>
@@ -10,9 +10,9 @@
         <input type="search" name="search" class="form-control" placeholder="Tìm tên, SĐT..." value="@ViewBag.Search" style="min-width: 280px;" />
         <select name="kind" class="form-select" style="width: auto;">
             <option value="">Tất cả loại</option>
-            <option value="1" selected="@(ViewBag.Kind == WarehouseManager.Models.PartnerKind.Supplier)">Nhà cung cấp</option>
-            <option value="2" selected="@(ViewBag.Kind == WarehouseManager.Models.PartnerKind.Customer)">Khách hàng</option>
-            <option value="3" selected="@(ViewBag.Kind == WarehouseManager.Models.PartnerKind.Both)">Cả hai</option>
+            <option value="1" selected="@(ViewBag.Kind == StockKeeper.Models.PartnerKind.Supplier)">Nhà cung cấp</option>
+            <option value="2" selected="@(ViewBag.Kind == StockKeeper.Models.PartnerKind.Customer)">Khách hàng</option>
+            <option value="3" selected="@(ViewBag.Kind == StockKeeper.Models.PartnerKind.Both)">Cả hai</option>
         </select>
         <button type="submit" class="wm-btn-primary"><i class="bi bi-search"></i> Lọc</button>
         <a asp-action="Index" class="wm-btn-ghost"><i class="bi bi-x-circle"></i> Xóa lọc</a>
@@ -36,8 +36,8 @@
             {
                 var badgeClass = p.Kind switch
                 {
-                    WarehouseManager.Models.PartnerKind.Supplier => "wm-badge-primary",
-                    WarehouseManager.Models.PartnerKind.Customer => "wm-badge-success",
+                    StockKeeper.Models.PartnerKind.Supplier => "wm-badge-primary",
+                    StockKeeper.Models.PartnerKind.Customer => "wm-badge-success",
                     _ => "wm-badge-warning"
                 };
                 <tr>

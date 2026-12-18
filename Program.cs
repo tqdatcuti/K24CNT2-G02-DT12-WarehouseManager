@@ -1,14 +1,14 @@
 // ============================================================
 // Người thực hiện: Tống Quang Đạt – MSSV 2410900022
-// Đề tài: WarehouseManager – Hệ thống quản lý kho nhập - xuất - tồn
+// Đề tài: StockKeeper – Hệ thống quản lý kho nhập - xuất - tồn
 // Môn: Lập trình với công nghệ .NET (11CN66) - Nhóm 02 - K24CNT2
 // ============================================================
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using WarehouseManager.Data;
-using WarehouseManager.Models;
-using WarehouseManager.Services;
+using StockKeeper.Data;
+using StockKeeper.Models;
+using StockKeeper.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,13 +16,13 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
-builder.Services.AddDbContext<WarehouseDbContext>(options =>
+builder.Services.AddDbContext<StockKeeperDbContext>(options =>
     options.UseSqlServer(connectionString));
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<WarehouseDbContext>();
+    .AddEntityFrameworkStores<StockKeeperDbContext>();
 builder.Services.Configure<SecurityStampValidatorOptions>(o => o.ValidationInterval = TimeSpan.Zero);
 
 // Services dùng chung cho MVC

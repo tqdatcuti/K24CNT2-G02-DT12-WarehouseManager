@@ -1,20 +1,20 @@
 // ============================================================
 // Người thực hiện: Tống Quang Đạt – MSSV 2410900022
-// Đề tài DT12 WarehouseManager – Nhóm 02 – K24CNT2
+// Đề tài DT12 StockKeeper – Nhóm 02 – K24CNT2
 // ============================================================
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using WarehouseManager.Data;
-using WarehouseManager.Models;
-using WarehouseManager.Services;
+using StockKeeper.Data;
+using StockKeeper.Models;
+using StockKeeper.Services;
 
 
-namespace WarehouseManager.Controllers;
+namespace StockKeeper.Controllers;
 
 [Authorize(Roles = "Admin,QuanLyKho,NhanVienKho")]
-public class ReceiptsController(WarehouseDbContext db, ReceiptService service) : Controller
+public class ReceiptsController(StockKeeperDbContext db, ReceiptService service) : Controller
 {
     public async Task<IActionResult> Index(DateTime? from, DateTime? to, DocumentStatus? status, int? warehouseId, string? search)
     {

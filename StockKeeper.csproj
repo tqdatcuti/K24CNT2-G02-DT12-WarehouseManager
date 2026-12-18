@@ -4,7 +4,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>warehousemanager-dt12-g02</UserSecretsId>
+    <UserSecretsId>stockkeeper-dt12-g02</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
