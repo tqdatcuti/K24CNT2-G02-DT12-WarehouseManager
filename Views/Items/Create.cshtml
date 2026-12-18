@@ -1,0 +1,52 @@
+@model WarehouseManager.Models.Item
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Tạo mặt hàng mới</h1>
+    <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-arrow-left"></i> Quay lại</a>
+</div>
+
+<form method="post">
+    <div class="wm-card">
+        <div class="wm-form-grid">
+            <label>Mã hàng <span class="text-danger">*</span></label>
+            <input type="text" asp-for="Code" class="form-control" maxlength="30" required />
+
+            <label>Tên hàng <span class="text-danger">*</span></label>
+            <input type="text" asp-for="Name" class="form-control" maxlength="200" required />
+
+            <label>Nhóm hàng <span class="text-danger">*</span></label>
+            <select asp-for="CategoryId" class="form-select" required>
+                <option value="">Chọn nhóm hàng</option>
+                @foreach (var c in ViewBag.Categories)
+                {
+                    <option value="@c.Id" selected="@(Model.CategoryId == c.Id)">@c.Name</option>
+                }
+            </select>
+
+            <label>Đơn vị tính <span class="text-danger">*</span></label>
+            <select asp-for="UnitId" class="form-select" required>
+                <option value="">Chọn đơn vị tính</option>
+                @foreach (var u in ViewBag.Units)
+                {
+                    <option value="@u.Id" selected="@(Model.UnitId == u.Id)">@u.Name</option>
+                }
+            </select>
+
+            <label>Tồn tối thiểu</label>
+            <input type="number" asp-for="MinStock" class="form-control" step="0.01" min="0" value="0" />
+
+            <label>Trạng thái</label>
+            <div class="form-check">
+                <input type="checkbox" asp-for="IsActive" class="form-check-input" checked />
+                <label class="form-check-label">Hoạt động</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="wm-form-actions">
+        <button type="submit" class="wm-btn-primary"><i class="bi bi-save"></i> Tạo mặt hàng</button>
+        <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-x-circle"></i> Hủy</a>
+    </div>
+</form>
+
+

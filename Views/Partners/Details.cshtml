@@ -1,0 +1,91 @@
+@model WarehouseManager.Models.Partner
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Chi tiết đối tác: @Model.Name</h1>
+    <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-arrow-left"></i> Quay lại</a>
+</div>
+
+<div class="wm-card" style="margin-bottom: 1rem;">
+    <div class="wm-form-grid">
+        <label>Tên đối tác</label>
+        <span>@Model.Name</span>
+
+        <label>Loại</label>
+        <span>
+            @{
+                var badgeClass = Model.Kind switch
+                {
+                    WarehouseManager.Models.PartnerKind.Supplier => "wm-badge-primary",
+                    WarehouseManager.Models.PartnerKind.Customer => "wm-badge-success",
+                    _ => "wm-badge-warning"
+                };
+            }
+            <span class="wm-badge @badgeClass">@Model.Kind</span>
+        </span>
+
+        <label>SĐT</label>
+        <span>@(Model.Phone ?? "—")</span>
+
+        <label>Email</label>
+        <span>@(Model.Email ?? "—")</span>
+
+        <label>Địa chỉ</label>
+        <span>@(Model.Address ?? "—")</span>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+    <div class="wm-card">
+        <h3 style="margin: 0 0 1rem; font-size: 1rem; font-weight: 600;">Phiếu nhập gần đây (@ViewBag.RecentReceipts.Count)</h3>
+        <div class="wm-table-wrap">
+            <table class="wm-table">
+                <thead>
+                    <tr>
+                        <th>Mã phiếu</th>
+                        <th>Ngày</th>
+                        <th>Kho</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in ViewBag.RecentReceipts)
+                    {
+                        <tr>
+                            <td><a asp-controller="Receipts" asp-action="Details" asp-route-id="@r.Id">@r.Code</a></td>
+                            <td>@r.ReceiptDate.ToString("dd/MM/yyyy")</td>
+                            <td>@r.Warehouse?.Code</td>
+                            <td><span class="wm-badge wm-badge-@(r.Status == WarehouseManager.Models.DocumentStatus.Confirmed ? "confirmed" : r.Status == WarehouseManager.Models.DocumentStatus.Cancelled ? "cancelled" : "draft")">@r.Status</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="wm-card">
+        <h3 style="margin: 0 0 1rem; font-size: 1rem; font-weight: 600;">Phiếu xuất gần đây (@ViewBag.RecentIssues.Count)</h3>
+        <div class="wm-table-wrap">
+            <table class="wm-table">
+                <thead>
+                    <tr>
+                        <th>Mã phiếu</th>
+                        <th>Ngày</th>
+                        <th>Kho</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var i in ViewBag.RecentIssues)
+                    {
+                        <tr>
+                            <td><a asp-controller="Issues" asp-action="Details" asp-route-id="@i.Id">@i.Code</a></td>
+                            <td>@i.IssueDate.ToString("dd/MM/yyyy")</td>
+                            <td>@i.Warehouse?.Code</td>
+                            <td><span class="wm-badge wm-badge-@(i.Status == WarehouseManager.Models.DocumentStatus.Confirmed ? "confirmed" : i.Status == WarehouseManager.Models.DocumentStatus.Cancelled ? "cancelled" : "draft")">@i.Status</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

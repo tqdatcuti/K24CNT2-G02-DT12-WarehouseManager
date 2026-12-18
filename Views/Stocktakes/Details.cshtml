@@ -1,0 +1,107 @@
+@model WarehouseManager.Models.Stocktake
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Chi tiết kiểm kê: @Model.Code</h1>
+    <div class="wm-d-flex wm-gap-2">
+        <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-arrow-left"></i> Quay lại</a>
+        @if (Model.Status == WarehouseManager.Models.DocumentStatus.Draft)
+        {
+            <a class="wm-btn-primary" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil"></i> Nhập số liệu</a>
+        }
+        @if (Model.Status == WarehouseManager.Models.DocumentStatus.Draft)
+        {
+            <form method="post" asp-action="Confirm" asp-route-id="@Model.Id" class="d-inline" onsubmit="return confirm('Xác nhận phiếu kiểm kê này?');">
+                <button type="submit" class="wm-btn-primary"><i class="bi bi-check-circle"></i> Xác nhận</button>
+            </form>
+        }
+        @if (Model.Status == WarehouseManager.Models.DocumentStatus.Confirmed)
+        {
+            <form method="post" asp-action="Cancel" asp-route-id="@Model.Id" class="d-inline" onsubmit="return confirm('Hủy phiếu này?');">
+                <button type="submit" class="wm-btn-ghost wm-text-warning"><i class="bi bi-x-circle"></i> Hủy</button>
+            </form>
+        }
+    </div>
+</div>
+
+<div class="wm-card" style="margin-bottom: 1rem;">
+    <div class="wm-form-grid">
+        <label>Mã phiếu</label>
+        <span>@Model.Code</span>
+
+        <label>Ngày kiểm kê</label>
+        <span>@Model.StocktakeDate.ToString("dd/MM/yyyy")</span>
+
+        <label>Kho</label>
+        <span>@Model.Warehouse?.Code - @Model.Warehouse?.Name</span>
+
+        <label>Trạng thái</label>
+        <span>
+            @{
+                var badgeClass = Model.Status switch
+                {
+                    WarehouseManager.Models.DocumentStatus.Draft => "wm-badge-draft",
+                    WarehouseManager.Models.DocumentStatus.Pending => "wm-badge-pending",
+                    WarehouseManager.Models.DocumentStatus.Confirmed => "wm-badge-confirmed",
+                    _ => "wm-badge-cancelled"
+                };
+            }
+            <span class="wm-badge @badgeClass">@Model.Status</span>
+        </span>
+
+        <label>Người tạo</label>
+        <span>@Model.CreatedBy</span>
+
+        @if (Model.ConfirmedBy != null)
+        {
+            <label>Người xác nhận</label>
+            <span>@Model.ConfirmedBy</span>
+            <label>Thời gian xác nhận</label>
+            <span>@Model.ConfirmedAt?.ToString("dd/MM/yyyy HH:mm")</span>
+        }
+
+        <label>Ghi chú</label>
+        <span>@(Model.Note ?? "—")</span>
+    </div>
+</div>
+
+<h3 style="margin: 1.5rem 0 1rem; font-size: 1rem; font-weight: 600;">Dòng kiểm kê (@Model.Lines.Count)</h3>
+
+<div class="wm-table-wrap">
+    <table class="wm-table">
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Mã hàng</th>
+                <th>Tên hàng</th>
+                <th>ĐVT</th>
+                <th class="wm-num">Tồn hệ thống</th>
+                <th class="wm-num">Thực tế</th>
+                <th class="wm-num">Chênh lệch</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{ int stt = 1; }
+            @foreach (var line in Model.Lines)
+            {
+                var diffClass = line.Difference > 0 ? "wm-text-success" : (line.Difference < 0 ? "wm-text-danger" : "");
+                <tr class="@(line.Difference != 0 ? "table-warning" : "")">
+                    <td>@stt++</td>
+                    <td>@line.Item?.Code</td>
+                    <td>@line.Item?.Name</td>
+                    <td>@line.Item?.Unit?.Name</td>
+                    <td class="wm-num">@line.SystemQuantity.ToString("N2")</td>
+                    <td class="wm-num">@line.ActualQuantity.ToString("N2")</td>
+                    <td class="wm-num fw-bold @diffClass">@line.Difference.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" class="fw-bold text-end">TỔNG CỘNG</td>
+                <td class="wm-num fw-bold">@Model.Lines.Sum(l => l.SystemQuantity).ToString("N2")</td>
+                <td class="wm-num fw-bold">@Model.Lines.Sum(l => l.ActualQuantity).ToString("N2")</td>
+                <td class="wm-num fw-bold @(Model.Lines.Sum(l => l.Difference) > 0 ? "wm-text-success" : (Model.Lines.Sum(l => l.Difference) < 0 ? "wm-text-danger" : ""))">@Model.Lines.Sum(l => l.Difference).ToString("N2")</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>

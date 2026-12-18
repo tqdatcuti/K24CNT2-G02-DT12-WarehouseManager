@@ -1,0 +1,66 @@
+@model List<WarehouseManager.Models.Partner>
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Quản lý đối tác</h1>
+    <a class="wm-btn-primary" asp-action="Create"><i class="bi bi-plus-circle"></i> Thêm đối tác</a>
+</div>
+
+<div class="wm-filter-bar">
+    <form method="get" class="wm-d-flex wm-gap-2 wm-flex-1">
+        <input type="search" name="search" class="form-control" placeholder="Tìm tên, SĐT..." value="@ViewBag.Search" style="min-width: 280px;" />
+        <select name="kind" class="form-select" style="width: auto;">
+            <option value="">Tất cả loại</option>
+            <option value="1" selected="@(ViewBag.Kind == WarehouseManager.Models.PartnerKind.Supplier)">Nhà cung cấp</option>
+            <option value="2" selected="@(ViewBag.Kind == WarehouseManager.Models.PartnerKind.Customer)">Khách hàng</option>
+            <option value="3" selected="@(ViewBag.Kind == WarehouseManager.Models.PartnerKind.Both)">Cả hai</option>
+        </select>
+        <button type="submit" class="wm-btn-primary"><i class="bi bi-search"></i> Lọc</button>
+        <a asp-action="Index" class="wm-btn-ghost"><i class="bi bi-x-circle"></i> Xóa lọc</a>
+    </form>
+</div>
+
+<div class="wm-table-wrap">
+    <table class="wm-table">
+        <thead>
+            <tr>
+                <th>Tên đối tác</th>
+                <th>Loại</th>
+                <th>SĐT</th>
+                <th>Email</th>
+                <th>Địa chỉ</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                var badgeClass = p.Kind switch
+                {
+                    WarehouseManager.Models.PartnerKind.Supplier => "wm-badge-primary",
+                    WarehouseManager.Models.PartnerKind.Customer => "wm-badge-success",
+                    _ => "wm-badge-warning"
+                };
+                <tr>
+                    <td>@p.Name</td>
+                    <td><span class="wm-badge @badgeClass">@p.Kind</span></td>
+                    <td>@(p.Phone ?? "—")</td>
+                    <td>@(p.Email ?? "—")</td>
+                    <td>@(p.Address ?? "—")</td>
+                    <td class="wm-actions">
+                        <a class="wm-btn-ghost" asp-action="Details" asp-route-id="@p.Id" title="Xem"><i class="bi bi-eye"></i></a>
+                        <a class="wm-btn-ghost" asp-action="Edit" asp-route-id="@p.Id" title="Sửa"><i class="bi bi-pencil"></i></a>
+                        <form method="post" asp-action="Delete" asp-route-id="@p.Id" class="d-inline" onsubmit="return confirm('Xóa đối tác này?');">
+                            <button type="submit" class="wm-btn-ghost wm-text-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="wm-empty"><i class="bi bi-people"></i><p>Chưa có đối tác nào</p></div>
+}
+

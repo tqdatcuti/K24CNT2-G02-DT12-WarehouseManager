@@ -1,0 +1,103 @@
+@model List<WarehouseManager.Services.StockQueryService.StockDto>
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Tồn kho</h1>
+    <div class="wm-d-flex wm-gap-2">
+        <a class="wm-btn-primary" asp-action="Card"><i class="bi bi-journal-text"></i> Sổ kho</a>
+        @if (User.IsInRole("Admin") || User.IsInRole("QuanLyKho"))
+        {
+            <a class="wm-btn-ghost" asp-controller="Stocktakes" asp-action="Create"><i class="bi bi-clipboard-check"></i> Tạo kiểm kê</a>
+        }
+    </div>
+</div>
+
+<div class="wm-filter-bar">
+    <form method="get" class="wm-d-flex wm-gap-2 wm-flex-1">
+        <select name="warehouseId" class="form-select" style="width: auto;">
+            <option value="">Tất cả kho</option>
+            @foreach (var w in ViewBag.Warehouses)
+            {
+                <option value="@w.Id" selected="@(ViewBag.SelectedWarehouse == w.Id)">@w.Code - @w.Name</option>
+            }
+        </select>
+        <select name="categoryId" class="form-select" style="width: auto;">
+            <option value="">Tất cả nhóm</option>
+            @foreach (var c in ViewBag.Categories)
+            {
+                <option value="@c.Id" selected="@(ViewBag.SelectedCategory == c.Id)">@c.Name</option>
+            }
+        </select>
+        <input type="search" name="search" class="form-control" placeholder="Tìm mã, tên hàng..." value="@ViewBag.Search" style="min-width: 280px;" />
+        <label class="form-check m-0">
+            <input type="checkbox" name="lowStock" class="form-check-input" @(ViewBag.LowStock == true ? "checked" : "") />
+            <span class="form-check-label ms-1">Chỉ hàng tồn thấp</span>
+        </label>
+        <button type="submit" class="wm-btn-primary"><i class="bi bi-search"></i> Lọc</button>
+        <a asp-action="Index" class="wm-btn-ghost"><i class="bi bi-x-circle"></i> Xóa lọc</a>
+        @if (User.IsInRole("Admin") || User.IsInRole("QuanLyKho"))
+        {
+            <a class="wm-btn-primary ms-auto" asp-action="Index" asp-route-export="excel"
+               asp-route-warehouseId="@ViewBag.SelectedWarehouse" asp-route-categoryId="@ViewBag.SelectedCategory"
+               asp-route-search="@ViewBag.Search" asp-route-lowStock="@ViewBag.LowStock">
+                <i class="bi bi-file-earmark-excel"></i> Xuất Excel
+            </a>
+        }
+    </form>
+</div>
+
+<div class="wm-table-wrap">
+    <table class="wm-table">
+        <thead>
+            <tr>
+                <th>Kho</th>
+                <th>Mã hàng</th>
+                <th>Tên hàng</th>
+                <th>ĐVT</th>
+                <th class="wm-num">Tồn kho</th>
+                <th class="wm-num">Đã dự trữ</th>
+                <th class="wm-num">Khả dụng</th>
+                <th class="wm-num">Tối thiểu</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var isLow = item.AvailableQuantity <= item.MinStock;
+                <tr class="@(isLow ? "table-warning" : "")">
+                    <td>@item.WarehouseCode</td>
+                    <td>@item.ItemCode</td>
+                    <td>@item.ItemName</td>
+                    <td>@item.UnitName</td>
+                    <td class="wm-num">@item.Quantity.ToString("N2")</td>
+                    <td class="wm-num">@item.ReservedQuantity.ToString("N2")</td>
+                    <td class="wm-num fw-bold @(isLow ? "wm-text-danger" : "")">@item.AvailableQuantity.ToString("N2")</td>
+                    <td class="wm-num">@item.MinStock.ToString("N2")</td>
+                    <td>
+                        @if (isLow)
+                        {
+                            <span class="wm-badge wm-badge-warning">Thấp</span>
+                        }
+                        else
+                        {
+                            <span class="wm-badge wm-badge-confirmed">OK</span>
+                        }
+                    </td>
+                    <td class="wm-actions">
+                        <a class="wm-btn-ghost" asp-action="Movements" asp-route-warehouseId="@item.WarehouseId" asp-route-itemId="@item.ItemId" title="Xem nhật ký">
+                            <i class="bi bi-clock-history"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="wm-empty"><i class="bi bi-boxes"></i><p>Không có dữ liệu tồn kho</p></div>
+}
+
+

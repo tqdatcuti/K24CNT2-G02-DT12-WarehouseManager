@@ -1,73 +1,82 @@
-﻿<!-- Người thực hiện: Tống Quang Đạt – MSSV 2410900022 | Tuần 8 | nhánh feature/tuan-ban-giao -->
+<!-- Người thực hiện: Tống Quang Đạt – MSSV 2410900022 -->
 # WarehouseManager – DT12
 
-Hệ thống quản lý kho nhập – xuất – tồn. Đồ án 2, lớp K24CNT2, nhóm 02.
+Hệ thống quản lý kho Nhập - Xuất - Tồn, Điều chuyển, Kiểm kê. Đề tài DT12, lớp K24CNT2, nhóm 02.
 
 - Giảng viên hướng dẫn: ThS Trịnh Văn Chung
 - Nhóm trưởng: Nguyễn Văn Yên
 - Người thực hiện phần mã nguồn: Tống Quang Đạt – MSSV 2410900022
 
-## 1. Yêu cầu
+## Công nghệ
+- .NET 9 (ASP.NET Core MVC)
+- Entity Framework Core 9 + SQL Server
+- Bootstrap 5 (local) + Bootstrap Icons
+- jQuery + jQuery Validation (local)
+- ClosedXML (Xuất Excel)
 
-| Thành phần | Phiên bản |
-|---|---|
-| .NET SDK | 9.0.317 trở lên |
-| SQL Server | Express, instance `SQLEXPRESS` |
-| Visual Studio | 2022 (17.11+) hoặc VS Code + C# Dev Kit |
+## Cấu trúc thư mục
+```
+WarehouseManager-Full/
+├── Areas/Identity/Pages/     # Identity UI (Login, Register, etc.)
+├── Controllers/              # MVC Controllers
+├── Data/                     # DbContext, SeedData
+├── Migrations/               # EF Core Migrations
+├── Models/                   # Entity Models, Enums
+├── Services/                 # Business Logic Services
+├── Views/                    # Razor Views
+├── wwwroot/
+│   ├── css/                  # site.css, bootstrap-icons.css
+│   ├── js/                   # site.js
+│   ├── lib/                  # bootstrap, jquery, validation (local)
+│   └── uploads/              # Uploaded files
+├── Program.cs                # App entry point
+├── WarehouseManager.csproj   # Project file
+└── appsettings.json          # Configuration
+```
 
-## 2. Cài đặt
+## Tính năng chính
+- **Quản lý danh mục**: Kho, Nhóm hàng, Mặt hàng, Đơn vị tính, Đối tác
+- **Phiếu nhập kho**: Tạo, sửa, xác nhận, hủy, xuất Excel
+- **Phiếu xuất kho**: Tạo, sửa, xác nhận, hủy, xuất Excel
+- **Điều chuyển kho**: Tạo, sửa, xác nhận, hủy, xuất Excel
+- **Kiểm kê tồn kho**: Tạo phiếu, nhập số liệu thực tế, xác nhận, xuất Excel
+- **Tồn kho**: Xem tồn kho theo kho/nhóm, nhật ký biến động, sổ kho
+- **Báo cáo**: Nhập - Xuất - Tồn, Phiếu nhập/xuất/điều chuyển/kiểm kê, Top mặt hàng, Cảnh báo tồn thấp
+- **Phân quyền**: Admin, Quản lý kho, Nhân viên kho
 
+## Cài đặt
+
+### Yêu cầu
+- .NET 9 SDK
+- SQL Server Express (`.\SQLEXPRESS`) với Windows Authentication
+
+### Chạy ứng dụng
 ```powershell
 git clone https://github.com/tqdatcuti/K24CNT2-G02-DT12-WarehouseManager.git
 cd K24CNT2-G02-DT12-WarehouseManager
-copy src\WarehouseManager.Web\appsettings.Example.json src\WarehouseManager.Web\appsettings.Development.json
 dotnet restore
-dotnet tool install --global dotnet-ef
-dotnet ef database update --project src/WarehouseManager.Web
-dotnet run --project src/WarehouseManager.Web
+dotnet ef database update
+dotnet run --launch-profile https
 ```
 
-Mở trình duyệt tại địa chỉ in ra trong console (mặc định `https://localhost:7180`).
+- `appsettings.json` đã cấu hình sẵn kết nối `.\SQLEXPRESS` (Windows Authentication, database `WarehouseManagerDB`) — không cần copy file cấu hình.
+- Dùng profile `http` nếu máy không có chứng chỉ dev: `dotnet run --launch-profile http` (mặc định http://localhost:5000, https://localhost:7000).
+- Ứng dụng tự tạo database + seed dữ liệu mẫu ở lần chạy đầu (migration đã có sẵn trong thư mục `Migrations/`).
 
-> **Bản đầy đủ WarehouseManager-Full:** đã bổ sung các phần còn thiếu của bản ghép theo tuần — giao diện Nhóm hàng/Đơn vị tính/Đối tác (kèm Sửa), thư viện Bootstrap/jQuery, layout dùng chung cho mọi trang, migration chuẩn của EF Core (có tệp Designer + snapshot) và dữ liệu demo tự nạp lần đầu chạy (2 kho, 5 đơn vị, 3 nhóm hàng, 3 đối tác, 8 mặt hàng, phiếu nhập đầu kỳ `PN-DEMO-001` đã xác nhận kèm tồn và sổ biến động). Chạy `dotnet ef database update` như trên là đủ; thư mục `scripts/` chứa script SQL tạo CSDL thay thế nếu muốn tạo bằng SSMS/sqlcmd. Đã kiểm chứng: build 0 lỗi, 25/25 kiểm thử tự động đạt, đăng nhập và toàn bộ menu chính dùng được trên SQL Server.
+### Tài khoản mặc định (sau khi seed)
+| Role | Email | Mật khẩu |
+|------|-------|----------|
+| Admin | admin@warehouse.local | Admin@123 |
+| Quản lý kho | manager@warehouse.local | Manager@123 |
+| Nhân viên kho | staff@warehouse.local | Staff@123 |
 
-## 3. Tài khoản mẫu
+## Kiến trúc
+- Primary constructors cho Controllers/Services
+- DataAnnotations cho validation
+- ValidateAntiForgeryToken cho POST actions
+- Concurrency check với RowVersion
+- Service layer tách biệt business logic
+- Repository pattern nhẹ qua DbContext trực tiếp
 
-| Tên đăng nhập | Mật khẩu | Vai trò |
-|---|---|---|
-| `admin` | `Admin@123` | Quản trị viên |
-| `quanly` | `QuanLy@123` | Quản lý kho |
-| `nhanvien` | `NhanVien@123` | Nhân viên kho |
-
-Đổi mật khẩu ngay sau khi chạy thử ngoài máy cá nhân.
-
-## 4. Chức năng
-
-- Danh mục: kho, nhóm hàng, đơn vị tính, mặt hàng, đối tác.
-- Phiếu nhập: lập nhiều dòng, xác nhận cộng tồn, chống xác nhận lặp.
-- Phiếu xuất: kiểm tra tồn toàn phiếu trước khi trừ.
-- Kiểm kê: chụp số hệ thống, nhập số thực tế, điều chỉnh chênh lệch.
-- Báo cáo nhập – xuất – tồn, xuất Excel.
-- Phân quyền ba vai trò ở máy chủ bằng `[Authorize(Roles = …)]`.
-
-## 5. Kiểm thử
-
-```powershell
-dotnet test
-```
-
-Bộ kiểm thử dùng SQLite trong bộ nhớ nên không cần SQL Server.
-
-## 6. Cấu trúc thư mục
-
-| Thư mục | Nội dung |
-|---|---|
-| `src/WarehouseManager.Web` | ASP.NET Core MVC |
-| `src/WarehouseManager.Services` | Nghiệp vụ kho |
-| `tests/WarehouseManager.Tests` | xUnit |
-| `scripts` | Tạo CSDL, dữ liệu mẫu |
-| `docs/ky-thuat` | Kiến trúc, API, kịch bản demo |
-
-## 7. Giấy phép
-
-Sản phẩm học tập, không dùng cho mục đích thương mại.
+## License
+Đồ án môn Lập trình với công nghệ .NET (11CN66) - Nhóm 02 - K24CNT2

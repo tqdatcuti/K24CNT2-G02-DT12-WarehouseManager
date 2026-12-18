@@ -1,0 +1,28 @@
+@model WarehouseManager.Models.Item
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Chi tiết mặt hàng: @Model.Code</h1>
+    <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-arrow-left"></i> Quay lại</a>
+</div>
+
+<div class="wm-card">
+    <div class="wm-form-grid">
+        <label>Mã hàng</label>
+        <span>@Model.Code</span>
+
+        <label>Tên hàng</label>
+        <span>@Model.Name</span>
+
+        <label>Nhóm hàng</label>
+        <span>@Model.Category?.Name</span>
+
+        <label>Đơn vị tính</label>
+        <span>@Model.Unit?.Name</span>
+
+        <label>Tồn tối thiểu</label>
+        <span>@Model.MinStock.ToString("N2")</span>
+
+        <label>Trạng thái</label>
+        <span>@(Model.IsActive ? "Hoạt động" : "Ngưng hoạt động")</span>
+    </div>
+</div>

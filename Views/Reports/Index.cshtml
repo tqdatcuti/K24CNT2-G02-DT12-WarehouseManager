@@ -1,0 +1,47 @@
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Báo cáo</h1>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+    <a class="wm-card wm-card-primary" asp-action="Inventory" style="text-decoration: none; color: inherit;">
+        <div class="wm-card-label">Báo cáo Nhập - Xuất - Tồn</div>
+        <div class="wm-card-value"><i class="bi bi-boxes" style="font-size: 2rem;"></i></div>
+        <div class="wm-card-sub">Tổng hợp tồn kho theo kỳ</div>
+    </a>
+
+    <a class="wm-card wm-card-success" asp-action="Receipts" style="text-decoration: none; color: inherit;">
+        <div class="wm-card-label">Báo cáo Phiếu nhập</div>
+        <div class="wm-card-value"><i class="bi bi-download" style="font-size: 2rem;"></i></div>
+        <div class="wm-card-sub">Danh sách phiếu nhập kho</div>
+    </a>
+
+    <a class="wm-card wm-card-danger" asp-action="Issues" style="text-decoration: none; color: inherit;">
+        <div class="wm-card-label">Báo cáo Phiếu xuất</div>
+        <div class="wm-card-value"><i class="bi bi-upload" style="font-size: 2rem;"></i></div>
+        <div class="wm-card-sub">Danh sách phiếu xuất kho</div>
+    </a>
+
+    <a class="wm-card wm-card-warning" asp-action="Transfers" style="text-decoration: none; color: inherit;">
+        <div class="wm-card-label">Báo cáo Điều chuyển</div>
+        <div class="wm-card-value"><i class="bi bi-arrow-left-right" style="font-size: 2rem;"></i></div>
+        <div class="wm-card-sub">Danh sách điều chuyển kho</div>
+    </a>
+
+    <a class="wm-card wm-card-violet" asp-action="Stocktakes" style="text-decoration: none; color: inherit;">
+        <div class="wm-card-label">Báo cáo Kiểm kê</div>
+        <div class="wm-card-value"><i class="bi bi-clipboard-check" style="font-size: 2rem;"></i></div>
+        <div class="wm-card-sub">Danh sách phiếu kiểm kê</div>
+    </a>
+
+    <a class="wm-card wm-card-primary" asp-action="TopItems" style="text-decoration: none; color: inherit;">
+        <div class="wm-card-label">Top mặt hàng biến động</div>
+        <div class="wm-card-value"><i class="bi bi-graph-up-arrow" style="font-size: 2rem;"></i></div>
+        <div class="wm-card-sub">Mặt hàng nhập/xuất nhiều nhất</div>
+    </a>
+
+    <a class="wm-card wm-card-danger" asp-action="LowStock" style="text-decoration: none; color: inherit;">
+        <div class="wm-card-label">Cảnh báo tồn kho thấp</div>
+        <div class="wm-card-value"><i class="bi bi-exclamation-triangle" style="font-size: 2rem;"></i></div>
+        <div class="wm-card-sub">Mặt hàng dưới mức tối thiểu</div>
+    </a>
+</div>

@@ -1,0 +1,114 @@
+@model WarehouseManager.Models.Stocktake
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Nhập số liệu kiểm kê: @Model.Code</h1>
+    <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-arrow-left"></i> Quay lại</a>
+</div>
+
+<form method="post" id="stocktakeForm">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="Code" />
+    <input type="hidden" asp-for="RowVersion" />
+
+    <div class="wm-card" style="margin-bottom: 1rem;">
+        <div class="wm-form-grid">
+            <label>Mã phiếu</label>
+            <span class="fw-bold">@Model.Code</span>
+
+            <label>Ngày kiểm kê</label>
+            <input type="date" asp-for="StocktakeDate" class="form-control" />
+
+            <label>Kho</label>
+            <span>@(ViewBag.Warehouse?.Code) - @(ViewBag.Warehouse?.Name)</span>
+
+            <label>Trạng thái</label>
+            <span><span class="wm-badge wm-badge-draft">Nháp</span></span>
+
+            <label>Ghi chú</label>
+            <textarea asp-for="Note" class="form-control" rows="2"></textarea>
+        </div>
+    </div>
+
+    <h3 style="margin: 1.5rem 0 1rem; font-size: 1rem; font-weight: 600;">Nhập số lượng thực tế</h3>
+
+    <div class="wm-table-wrap" style="margin-bottom: 1rem;">
+        <table class="wm-table" id="linesTable">
+            <thead>
+                <tr>
+                    <th style="width: 50px;">STT</th>
+                    <th>Mã hàng</th>
+                    <th>Tên hàng</th>
+                    <th>ĐVT</th>
+                    <th class="wm-num">Tồn hệ thống</th>
+                    <th class="wm-num" style="width: 150px;">Số lượng thực tế <span class="text-danger">*</span></th>
+                    <th class="wm-num">Chênh lệch</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ int idx = 0; }
+                @foreach (var line in Model.Lines)
+                {
+                    var diffClass = line.Difference > 0 ? "wm-text-success" : (line.Difference < 0 ? "wm-text-danger" : "");
+                    <tr data-index="@idx">
+                        <td class="text-center">@(idx + 1)</td>
+                        <td>@line.Item?.Code</td>
+                        <td>@line.Item?.Name</td>
+                        <td>@line.Item?.Unit?.Name</td>
+                        <td class="wm-num system-qty">@line.SystemQuantity.ToString("N2")</td>
+                        <td>
+                            <input type="hidden" name="lines[@idx].Id" value="@line.Id" />
+                            <input type="hidden" name="lines[@idx].ItemId" value="@line.ItemId" />
+                            <input type="hidden" name="lines[@idx].SystemQuantity" value="@line.SystemQuantity" />
+                            <input type="number" name="lines[@idx].ActualQuantity" class="form-control form-control-sm actual-qty" step="0.001" min="0" value="@line.ActualQuantity" required>
+                        </td>
+                        <td class="wm-num fw-bold diff-col @diffClass">@line.Difference.ToString("N2")</td>
+                    </tr>
+                    idx++;
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="fw-bold text-end">TỔNG CỘNG</td>
+                    <td class="wm-num fw-bold" id="totalSystem">@Model.Lines.Sum(l => l.SystemQuantity).ToString("N2")</td>
+                    <td class="wm-num fw-bold" id="totalActual">@Model.Lines.Sum(l => l.ActualQuantity).ToString("N2")</td>
+                    <td class="wm-num fw-bold" id="totalDiff">@Model.Lines.Sum(l => l.Difference).ToString("N2")</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="wm-form-actions">
+        <button type="submit" class="wm-btn-primary"><i class="bi bi-save"></i> Lưu số liệu</button>
+        <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-x-circle"></i> Hủy</a>
+    </div>
+</form>
+
+<script>
+    document.querySelectorAll('.actual-qty').forEach(input => {
+        input.addEventListener('input', function() {
+            const row = this.closest('tr');
+            const systemQty = parseFloat(row.querySelector('.system-qty').textContent.replace(/,/g, '')) || 0;
+            const actualQty = parseFloat(this.value) || 0;
+            const diff = actualQty - systemQty;
+
+            const diffCell = row.querySelector('.diff-col');
+            diffCell.textContent = diff.toLocaleString('vi-VN', { minimumFractionDigits: 2 });
+            diffCell.className = 'wm-num fw-bold diff-col ' + (diff > 0 ? 'wm-text-success' : (diff < 0 ? 'wm-text-danger' : ''));
+
+            updateTotals();
+        });
+    });
+
+    function updateTotals() {
+        let totalActual = 0, totalDiff = 0;
+        document.querySelectorAll('#linesTable tbody tr').forEach(row => {
+            const actual = parseFloat(row.querySelector('.actual-qty')?.value) || 0;
+            const system = parseFloat(row.querySelector('.system-qty')?.textContent?.replace(/,/g, '')) || 0;
+            totalActual += actual;
+            totalDiff += (actual - system);
+        });
+        document.getElementById('totalActual').textContent = totalActual.toLocaleString('vi-VN', { minimumFractionDigits: 2 });
+        document.getElementById('totalDiff').textContent = totalDiff.toLocaleString('vi-VN', { minimumFractionDigits: 2 });
+    }
+</script>

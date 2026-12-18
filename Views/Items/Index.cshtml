@@ -1,0 +1,73 @@
+@model List<WarehouseManager.Models.Item>
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Quản lý mặt hàng</h1>
+    <div class="wm-d-flex wm-gap-2">
+        <a class="wm-btn-primary" asp-action="Create"><i class="bi bi-plus-circle"></i> Thêm mặt hàng</a>
+        <a class="wm-btn-ghost" asp-action="Categories"><i class="bi bi-collection"></i> Nhóm hàng</a>
+        <a class="wm-btn-ghost" asp-action="Units"><i class="bi bi-rulers"></i> Đơn vị tính</a>
+    </div>
+</div>
+
+<div class="wm-filter-bar">
+    <form method="get" class="wm-d-flex wm-gap-2 wm-flex-1">
+        <input type="search" name="search" class="form-control" placeholder="Tìm mã, tên hàng..." value="@ViewBag.Search" style="min-width: 280px;" />
+        <select name="categoryId" class="form-select" style="width: auto;">
+            <option value="">Tất cả nhóm</option>
+            @foreach (var c in ViewBag.Categories)
+            {
+                <option value="@c.Id" selected="@(ViewBag.SelectedCategory == c.Id)">@c.Name</option>
+            }
+        </select>
+        <select name="isActive" class="form-select" style="width: auto;">
+            <option value="">Tất cả</option>
+            <option value="true" selected="@(ViewBag.IsActive == true)">Đang hoạt động</option>
+            <option value="false" selected="@(ViewBag.IsActive == false)">Ngưng hoạt động</option>
+        </select>
+        <button type="submit" class="wm-btn-primary"><i class="bi bi-search"></i> Lọc</button>
+        <a asp-action="Index" class="wm-btn-ghost"><i class="bi bi-x-circle"></i> Xóa lọc</a>
+    </form>
+</div>
+
+<div class="wm-table-wrap">
+    <table class="wm-table">
+        <thead>
+            <tr>
+                <th>Mã hàng</th>
+                <th>Tên hàng</th>
+                <th>Nhóm</th>
+                <th>ĐVT</th>
+                <th class="wm-num">Tồn tối thiểu</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var i in Model)
+            {
+                <tr>
+                    <td>@i.Code</td>
+                    <td>@i.Name</td>
+                    <td>@i.Category?.Name</td>
+                    <td>@i.Unit?.Name</td>
+                    <td class="wm-num">@i.MinStock.ToString("N2")</td>
+                    <td>@(i.IsActive ? "<span class='wm-badge wm-badge-confirmed'>Hoạt động</span>" : "<span class='wm-badge wm-badge-cancelled'>Ngưng</span>")</td>
+                    <td class="wm-actions">
+                        <a class="wm-btn-ghost" asp-action="Details" asp-route-id="@i.Id" title="Xem"><i class="bi bi-eye"></i></a>
+                        <a class="wm-btn-ghost" asp-action="Edit" asp-route-id="@i.Id" title="Sửa"><i class="bi bi-pencil"></i></a>
+                        <form method="post" asp-action="Delete" asp-route-id="@i.Id" class="d-inline" onsubmit="return confirm('Xóa mặt hàng này?');">
+                            <button type="submit" class="wm-btn-ghost wm-text-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="wm-empty"><i class="bi bi-tag"></i><p>Chưa có mặt hàng nào</p></div>
+}
+
+

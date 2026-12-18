@@ -1,0 +1,25 @@
+@model WarehouseManager.Models.Warehouse
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Chi tiết kho: @Model.Code</h1>
+    <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-arrow-left"></i> Quay lại</a>
+</div>
+
+<div class="wm-card">
+    <div class="wm-form-grid">
+        <label>Mã kho</label>
+        <span>@Model.Code</span>
+
+        <label>Tên kho</label>
+        <span>@Model.Name</span>
+
+        <label>Địa chỉ</label>
+        <span>@(Model.Address ?? "—")</span>
+
+        <label>Kho mặc định</label>
+        <span>@(Model.IsDefault ? "Có" : "Không")</span>
+
+        <label>Trạng thái</label>
+        <span>@(Model.IsActive ? "Hoạt động" : "Ngưng hoạt động")</span>
+    </div>
+</div>

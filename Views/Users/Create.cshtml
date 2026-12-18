@@ -1,0 +1,33 @@
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Tạo tài khoản mới</h1>
+    <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-arrow-left"></i> Quay lại</a>
+</div>
+
+<form method="post">
+    <div class="wm-card">
+        <div class="wm-form-grid">
+            <label>Email <span class="text-danger">*</span></label>
+            <input type="email" name="email" class="form-control" required />
+
+            <label>Mật khẩu <span class="text-danger">*</span></label>
+            <input type="password" name="password" class="form-control" required minlength="6" />
+
+            <label>Họ tên <span class="text-danger">*</span></label>
+            <input type="text" name="fullName" class="form-control" required maxlength="100" />
+
+            <label>Vai trò <span class="text-danger">*</span></label>
+            <select name="role" class="form-select" required>
+                <option value="">Chọn vai trò</option>
+                @foreach (var r in ViewBag.Roles)
+                {
+                    <option value="@r">@r</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="wm-form-actions">
+        <button type="submit" class="wm-btn-primary"><i class="bi bi-save"></i> Tạo tài khoản</button>
+        <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-x-circle"></i> Hủy</a>
+    </div>
+</form>

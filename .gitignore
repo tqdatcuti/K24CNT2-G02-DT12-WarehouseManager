@@ -1,14 +1,26 @@
-﻿# Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+﻿# Build outputs
 bin/
 obj/
+
+# User secrets
+*.usersecrets
+
+# IDE
 .vs/
-*.user
-*.suo
-logs/
-App_Data/Exports/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+
+# Database
+*.db
+*.sqlite
+
+# Local config
 appsettings.Development.json
-*.bak
-*.mdf
-*.ldf
-TestResults/
-node_modules/
+appsettings.Local.json

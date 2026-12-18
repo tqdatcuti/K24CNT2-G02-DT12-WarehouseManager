@@ -1,0 +1,64 @@
+@model List<WarehouseManager.Services.StockQueryService.StockCardDto>
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Sổ kho</h1>
+    <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-arrow-left"></i> Quay lại tồn kho</a>
+</div>
+
+<div class="wm-filter-bar">
+    <form method="get" class="wm-d-flex wm-gap-2 wm-flex-1">
+        <input type="date" name="from" class="form-control" value="@ViewBag.From" style="width: auto;" />
+        <span>đến</span>
+        <input type="date" name="to" class="form-control" value="@ViewBag.To" style="width: auto;" />
+        <select name="warehouseId" class="form-select" style="width: auto;">
+            <option value="">Tất cả kho</option>
+            @foreach (var w in ViewBag.Warehouses)
+            {
+                <option value="@w.Id" selected="@(ViewBag.SelectedWarehouse == w.Id)">@w.Code - @w.Name</option>
+            }
+        </select>
+        <button type="submit" class="wm-btn-primary"><i class="bi bi-search"></i> Lọc</button>
+        <a asp-action="Card" class="wm-btn-ghost"><i class="bi bi-x-circle"></i> Xóa lọc</a>
+    </form>
+</div>
+
+<div class="wm-table-wrap">
+    <table class="wm-table">
+        <thead>
+            <tr>
+                <th>Kho</th>
+                <th>Mã hàng</th>
+                <th>Tên hàng</th>
+                <th>ĐVT</th>
+                <th class="wm-num">Đầu kỳ</th>
+                <th class="wm-num">Nhập</th>
+                <th class="wm-num">Xuất</th>
+                <th class="wm-num">Điều chỉnh</th>
+                <th class="wm-num">Cuối kỳ</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.WarehouseCode</td>
+                    <td>@item.ItemCode</td>
+                    <td>@item.ItemName</td>
+                    <td>@item.UnitName</td>
+                    <td class="wm-num">@item.OpeningQty.ToString("N2")</td>
+                    <td class="wm-num wm-text-success">@item.InQty.ToString("N2")</td>
+                    <td class="wm-num wm-text-danger">@item.OutQty.ToString("N2")</td>
+                    <td class="wm-num wm-text-warning">@item.AdjustQty.ToString("N2")</td>
+                    <td class="wm-num fw-bold">@item.ClosingQty.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="wm-empty"><i class="bi bi-journal-text"></i><p>Không có dữ liệu sổ kho</p></div>
+}
+
+

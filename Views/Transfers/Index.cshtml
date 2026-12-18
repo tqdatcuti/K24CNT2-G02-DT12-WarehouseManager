@@ -1,0 +1,110 @@
+@model List<WarehouseManager.Models.Transfer>
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Điều chuyển kho</h1>
+    <a class="wm-btn-primary" asp-action="Create"><i class="bi bi-plus-circle"></i> Tạo điều chuyển</a>
+</div>
+
+<div class="wm-filter-bar">
+    <form method="get" class="wm-d-flex wm-gap-2 wm-flex-1">
+        <input type="date" name="from" class="form-control" value="@ViewBag.From" style="width: auto;" />
+        <span>đến</span>
+        <input type="date" name="to" class="form-control" value="@ViewBag.To" style="width: auto;" />
+        <select name="fromWarehouseId" class="form-select" style="width: auto;">
+            <option value="">Kho nguồn: Tất cả</option>
+            @foreach (var w in ViewBag.Warehouses)
+            {
+                <option value="@w.Id" selected="@(ViewBag.SelectedFromWarehouse == w.Id)">@w.Code - @w.Name</option>
+            }
+        </select>
+        <select name="toWarehouseId" class="form-select" style="width: auto;">
+            <option value="">Kho đích: Tất cả</option>
+            @foreach (var w in ViewBag.Warehouses)
+            {
+                <option value="@w.Id" selected="@(ViewBag.SelectedToWarehouse == w.Id)">@w.Code - @w.Name</option>
+            }
+        </select>
+        <select name="status" class="form-select" style="width: auto;">
+            <option value="">Tất cả trạng thái</option>
+            @foreach (var s in Enum.GetValues<WarehouseManager.Models.DocumentStatus>())
+            {
+                <option value="@((int)s)" selected="@(ViewBag.Status == s)">@s</option>
+            }
+        </select>
+        <input type="search" name="search" class="form-control" placeholder="Mã phiếu..." value="@ViewBag.Search" style="min-width: 280px;" />
+        <button type="submit" class="wm-btn-primary"><i class="bi bi-search"></i> Lọc</button>
+        <a asp-action="Index" class="wm-btn-ghost"><i class="bi bi-x-circle"></i> Xóa lọc</a>
+    </form>
+</div>
+
+<div class="wm-table-wrap">
+    <table class="wm-table">
+        <thead>
+            <tr>
+                <th>Mã phiếu</th>
+                <th>Ngày</th>
+                <th>Kho nguồn</th>
+                <th>Kho đích</th>
+                <th>Trạng thái</th>
+                <th class="wm-num">Số dòng</th>
+                <th class="wm-num">Tổng SL</th>
+                <th>Người tạo</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                var badgeClass = t.Status switch
+                {
+                    WarehouseManager.Models.DocumentStatus.Draft => "wm-badge-draft",
+                    WarehouseManager.Models.DocumentStatus.Pending => "wm-badge-pending",
+                    WarehouseManager.Models.DocumentStatus.Confirmed => "wm-badge-confirmed",
+                    _ => "wm-badge-cancelled"
+                };
+                <tr>
+                    <td><a asp-action="Details" asp-route-id="@t.Id">@t.Code</a></td>
+                    <td>@t.TransferDate.ToString("dd/MM/yyyy")</td>
+                    <td>@t.FromWarehouse?.Code</td>
+                    <td>@t.ToWarehouse?.Code</td>
+                    <td><span class="wm-badge @badgeClass">@t.Status</span></td>
+                    <td class="wm-num">@t.Lines.Count</td>
+                    <td class="wm-num">@t.Lines.Sum(l => l.Quantity).ToString("N2")</td>
+                    <td>@t.CreatedBy</td>
+                    <td class="wm-actions">
+                        <a class="wm-btn-ghost" asp-action="Details" asp-route-id="@t.Id" title="Xem"><i class="bi bi-eye"></i></a>
+                        @if (t.Status == WarehouseManager.Models.DocumentStatus.Draft)
+                        {
+                            <a class="wm-btn-ghost" asp-action="Edit" asp-route-id="@t.Id" title="Sửa"><i class="bi bi-pencil"></i></a>
+                            @if (User.IsInRole("Admin") || User.IsInRole("QuanLyKho"))
+                            {
+                                <form method="post" asp-action="Confirm" asp-route-id="@t.Id" class="d-inline" onsubmit="return confirm('Xác nhận phiếu này?');">
+                                    <button type="submit" class="wm-btn-ghost wm-text-success" title="Xác nhận"><i class="bi bi-check-circle"></i></button>
+                                </form>
+                            }
+                            <form method="post" asp-action="Delete" asp-route-id="@t.Id" class="d-inline" onsubmit="return confirm('Xóa phiếu nháp này?');">
+                                <button type="submit" class="wm-btn-ghost wm-text-danger" title="Xóa"><i class="bi bi-trash"></i></button>
+                            </form>
+                        }
+                        else if (t.Status == WarehouseManager.Models.DocumentStatus.Confirmed && (User.IsInRole("Admin") || User.IsInRole("QuanLyKho")))
+                        {
+                            <form method="post" asp-action="Cancel" asp-route-id="@t.Id" class="d-inline" onsubmit="return confirm('Hủy phiếu này?');">
+                                <button type="submit" class="wm-btn-ghost wm-text-warning" title="Hủy"><i class="bi bi-x-circle"></i></button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="wm-empty"><i class="bi bi-arrow-left-right"></i><p>Không có phiếu điều chuyển nào</p></div>
+}
+
+
+
+
+

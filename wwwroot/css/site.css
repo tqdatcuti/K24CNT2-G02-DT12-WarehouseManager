@@ -1,0 +1,164 @@
+/* ============================================================
+   WarehouseManager - Site CSS (prefix wm-)
+   Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+   ============================================================ */
+
+:root {
+    --wm-ink: #0f172a;
+    --wm-ink-2: #334155;
+    --wm-muted: #64748b;
+    --wm-line: #e2e8f0;
+    --wm-bg: #f1f5f9;
+    --wm-surface: #ffffff;
+    --wm-accent: #2563eb;
+    --wm-accent-dark: #1d4ed8;
+    --wm-accent-soft: #eff6ff;
+    --wm-emerald: #059669;
+    --wm-emerald-soft: #ecfdf5;
+    --wm-amber: #d97706;
+    --wm-amber-soft: #fffbeb;
+    --wm-rose: #dc2626;
+    --wm-rose-soft: #fef2f2;
+    --wm-violet: #7c3aed;
+    --wm-violet-soft: #f5f3ff;
+    --wm-radius: 12px;
+    --wm-shadow: 0 1px 3px rgba(15, 23, 42, .08), 0 4px 14px -6px rgba(15, 23, 42, .10);
+}
+
+html { font-size: 15px; }
+body {
+    background: var(--wm-bg);
+    color: var(--wm-ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+a { text-decoration: none; }
+
+/* ---------- Header / nav ---------- */
+.wm-header {
+    position: sticky; top: 0; z-index: 1030;
+    background: #0f172a;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, .25);
+}
+.wm-nav-inner { max-width: 1440px; margin: 0 auto; padding: .55rem 1rem; }
+.wm-brand { display: inline-flex; align-items: center; gap: .55rem; color: #fff !important; font-weight: 700; font-size: 1.12rem; }
+.wm-logo {
+    width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; border-radius: 10px; font-size: 1.05rem;
+}
+.wm-nav-list { gap: .15rem; flex-wrap: wrap; }
+.wm-link { color: #cbd5e1 !important; border-radius: 8px; padding: .45rem .7rem !important; font-size: .92rem; white-space: nowrap; }
+.wm-link:hover { color: #fff !important; background: rgba(255,255,255,.08); }
+.wm-link.active { color: #fff !important; background: var(--wm-accent); font-weight: 600; }
+.wm-toggler { border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 8px; padding: .35rem .6rem; background: transparent; }
+.wm-user { display: inline-flex; align-items: center; gap: .5rem; color: #e2e8f0; font-size: .9rem; }
+.wm-logout-btn { background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 8px; padding: .35rem .7rem; font-size: .88rem; }
+.wm-logout-btn:hover { background: var(--wm-rose); border-color: var(--wm-rose); }
+.wm-login-link { color: #fff !important; background: var(--wm-accent); border-radius: 8px; padding: .45rem .9rem !important; font-weight: 600; }
+
+.wm-main { flex: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: 1.4rem 1rem 2.5rem; }
+.wm-footer { background: #0f172a; color: #94a3b8; font-size: .88rem; }
+.wm-footer-inner { max-width: 1440px; margin: 0 auto; padding: 1rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+
+/* ---------- Page head ---------- */
+.wm-page-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.wm-page-title { font-size: 1.55rem; font-weight: 700; margin: 0; color: var(--wm-ink); }
+
+/* ---------- Buttons ---------- */
+.wm-btn-primary {
+    display: inline-flex; align-items: center; gap: .45rem;
+    background: var(--wm-accent); color: #fff !important; font-weight: 600; font-size: .92rem;
+    padding: .55rem 1.05rem; border-radius: 10px; border: 1px solid var(--wm-accent); cursor: pointer;
+}
+.wm-btn-primary:hover { background: var(--wm-accent-dark); color: #fff; }
+.wm-btn-ghost {
+    display: inline-flex; align-items: center; gap: .4rem;
+    background: var(--wm-surface); color: var(--wm-ink-2) !important; font-weight: 500; font-size: .92rem;
+    padding: .5rem .9rem; border-radius: 10px; border: 1px solid var(--wm-line); cursor: pointer;
+}
+.wm-btn-ghost:hover { border-color: var(--wm-accent); color: var(--wm-accent) !important; }
+button.wm-btn-ghost, a.wm-btn-ghost { border: 1px solid var(--wm-line); }
+
+/* ---------- Cards (dashboard stats) ---------- */
+.wm-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.wm-card {
+    background: var(--wm-surface); border: 1px solid var(--wm-line); border-radius: var(--wm-radius);
+    padding: 1.1rem 1.25rem; box-shadow: var(--wm-shadow);
+}
+.wm-card-label { color: var(--wm-muted); font-size: .85rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.wm-card-value { font-size: 1.9rem; font-weight: 800; line-height: 1.25; margin-top: .25rem; }
+.wm-card-sub { color: var(--wm-muted); font-size: .85rem; margin-top: .2rem; }
+.wm-card-primary { border-left: 5px solid var(--wm-accent); }
+.wm-card-primary .wm-card-value { color: var(--wm-accent-dark); }
+.wm-card-success { border-left: 5px solid var(--wm-emerald); }
+.wm-card-success .wm-card-value { color: var(--wm-emerald); }
+.wm-card-warning { border-left: 5px solid var(--wm-amber); }
+.wm-card-warning .wm-card-value { color: var(--wm-amber); }
+.wm-card-danger { border-left: 5px solid var(--wm-rose); }
+.wm-card-danger .wm-card-value { color: var(--wm-rose); }
+.wm-card-violet { border-left: 5px solid var(--wm-violet); }
+.wm-card-violet .wm-card-value { color: var(--wm-violet); }
+
+/* ---------- Tables ---------- */
+.wm-table-wrap { background: var(--wm-surface); border: 1px solid var(--wm-line); border-radius: var(--wm-radius); overflow-x: auto; box-shadow: var(--wm-shadow); }
+.wm-table { width: 100%; border-collapse: collapse; font-size: .93rem; margin: 0; }
+.wm-table th {
+    background: var(--wm-accent-soft); color: var(--wm-ink-2); font-weight: 700; text-align: left;
+    padding: .7rem .9rem; border-bottom: 2px solid var(--wm-line); white-space: nowrap;
+}
+.wm-table td { padding: .62rem .9rem; border-bottom: 1px solid #eef2f7; vertical-align: middle; }
+.wm-table tbody tr:hover { background: #f8fafc; }
+.wm-num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.wm-actions { display: flex; gap: .4rem; align-items: center; white-space: nowrap; }
+.wm-actions .wm-btn-ghost { padding: .32rem .55rem; font-size: .85rem; }
+
+/* ---------- Badges ---------- */
+.wm-badge { display: inline-block; padding: .22rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.wm-badge-draft { background: #e2e8f0; color: #475569; }
+.wm-badge-pending { background: var(--wm-amber-soft); color: var(--wm-amber); }
+.wm-badge-confirmed, .wm-badge-success { background: var(--wm-emerald-soft); color: var(--wm-emerald); }
+.wm-badge-cancelled, .wm-badge-danger { background: var(--wm-rose-soft); color: var(--wm-rose); }
+.wm-badge-warning { background: var(--wm-amber-soft); color: var(--wm-amber); }
+.wm-badge-primary { background: var(--wm-accent-soft); color: var(--wm-accent-dark); }
+
+/* ---------- Filter bar / forms ---------- */
+.wm-filter-bar {
+    background: var(--wm-surface); border: 1px solid var(--wm-line); border-radius: var(--wm-radius);
+    padding: .8rem 1rem; margin-bottom: 1rem; box-shadow: var(--wm-shadow);
+    display: flex; flex-wrap: wrap; align-items: center; gap: .6rem;
+}
+.wm-form-grid { display: grid; grid-template-columns: 210px 1fr; gap: .8rem 1rem; align-items: center; }
+.wm-form-grid > label { font-weight: 600; color: var(--wm-ink-2); text-align: right; }
+@media (max-width: 640px) { .wm-form-grid { grid-template-columns: 1fr; } .wm-form-grid > label { text-align: left; } }
+.wm-form-actions { display: flex; gap: .6rem; margin-top: 1.4rem; flex-wrap: wrap; }
+
+/* ---------- Alerts / empty ---------- */
+.wm-alert { border-radius: 10px; padding: .8rem 1.1rem; margin-bottom: 1rem; border: 1px solid transparent; font-size: .93rem; }
+.wm-alert-warning { background: var(--wm-amber-soft); border-color: #fde68a; color: #92400e; }
+.wm-alert-success { background: var(--wm-emerald-soft); border-color: #a7f3d0; color: #065f46; }
+.wm-alert-danger { background: var(--wm-rose-soft); border-color: #fecaca; color: #991b1b; }
+.wm-empty { text-align: center; color: var(--wm-muted); padding: 2.2rem 1rem; }
+.wm-empty i { font-size: 2.2rem; display: block; margin-bottom: .6rem; }
+
+/* ---------- Utilities ---------- */
+.wm-d-flex { display: flex; }
+.wm-flex-1 { flex: 1; }
+.wm-gap-2 { gap: .5rem; }
+.wm-gap-3 { gap: .9rem; }
+.wm-text-danger { color: var(--wm-rose) !important; }
+.wm-text-success { color: var(--wm-emerald) !important; }
+.wm-text-warning { color: var(--wm-amber) !important; }
+
+/* ---------- Login / error page ---------- */
+.wm-login-page { display: flex; justify-content: center; padding-top: 3.5rem; }
+.wm-login-card { background: var(--wm-surface); border: 1px solid var(--wm-line); border-radius: 16px; box-shadow: var(--wm-shadow); padding: 2rem; width: 100%; max-width: 430px; }
+.wm-login-header { text-align: center; margin-bottom: 1.4rem; }
+.wm-login-logo {
+    width: 58px; height: 58px; margin: 0 auto .8rem; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: #fff;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+.wm-login-title { font-size: 1.35rem; font-weight: 700; margin: 0 0 .3rem; }
+.wm-login-subtitle { color: var(--wm-muted); margin: 0; font-size: .92rem; }

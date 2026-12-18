@@ -1,0 +1,114 @@
+@* ============================================================
+   WarehouseManager - Layout chính
+   Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+   ============================================================ *@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WarehouseManager</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/bootstrap-icons.css" asp-append-version="true" />
+</head>
+@{
+    var ctl = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Act(string c) => string.Equals(ctl, c, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+    var isAuth = User.Identity != null && User.Identity.IsAuthenticated;
+}
+<body>
+    <header class="wm-header">
+        <nav class="navbar navbar-expand-xl" aria-label="Điều hướng chính">
+            <div class="container-fluid wm-nav-inner">
+                <a class="navbar-brand wm-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="wm-logo" aria-hidden="true"><i class="bi bi-boxes"></i></span>
+                    <span>WarehouseManager</span>
+                </a>
+                <button class="navbar-toggler wm-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#wmMenu" aria-controls="wmMenu" aria-expanded="false" aria-label="Mở menu">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="wmMenu">
+                    @if (isAuth)
+                    {
+                        <ul class="navbar-nav me-auto wm-nav-list ms-xl-3">
+                            <li class="nav-item">
+                                <a class="nav-link wm-link @Act("Home")" asp-controller="Home" asp-action="Index"><i class="bi bi-house-door"></i> Trang chủ</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link wm-link @Act("Stock")" asp-controller="Stock" asp-action="Index"><i class="bi bi-boxes"></i> Tồn kho</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link wm-link @Act("Receipts")" asp-controller="Receipts" asp-action="Index"><i class="bi bi-download"></i> Phiếu nhập</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link wm-link @Act("Issues")" asp-controller="Issues" asp-action="Index"><i class="bi bi-upload"></i> Phiếu xuất</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link wm-link @Act("Transfers")" asp-controller="Transfers" asp-action="Index"><i class="bi bi-arrow-left-right"></i> Điều chuyển</a>
+                            </li>
+                            @if (User.IsInRole("Admin") || User.IsInRole("QuanLyKho"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link wm-link @Act("Stocktakes")" asp-controller="Stocktakes" asp-action="Index"><i class="bi bi-clipboard-check"></i> Kiểm kê</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link wm-link @Act("Reports")" asp-controller="Reports" asp-action="Index"><i class="bi bi-graph-up"></i> Báo cáo</a>
+                                </li>
+                            }
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link wm-link @Act("Warehouses")" asp-controller="Warehouses" asp-action="Index"><i class="bi bi-building"></i> Kho</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link wm-link @Act("Items")" asp-controller="Items" asp-action="Index"><i class="bi bi-grid"></i> Mặt hàng</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link wm-link @Act("Partners")" asp-controller="Partners" asp-action="Index"><i class="bi bi-people"></i> Đối tác</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link wm-link @Act("Users")" asp-controller="Users" asp-action="Index"><i class="bi bi-person-gear"></i> Tài khoản</a>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="wm-main">
+        @if (TempData["Message"] != null)
+        {
+            <div class="wm-alert wm-alert-success alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle"></i> @TempData["Message"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="wm-alert wm-alert-danger alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle"></i> @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="wm-footer">
+        <div class="wm-footer-inner">
+            <span>&copy; 2026 WarehouseManager - Đề tài DT12, Nhóm 02 - K24CNT2</span>
+            <span>ASP.NET Core MVC (.NET 9) &amp; SQL Server</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

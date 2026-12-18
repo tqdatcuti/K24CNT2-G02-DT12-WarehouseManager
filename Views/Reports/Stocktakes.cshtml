@@ -1,0 +1,89 @@
+@model List<WarehouseManager.Services.ReportService.StocktakeSummaryRow>
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Báo cáo Kiểm kê</h1>
+    <div class="wm-d-flex wm-gap-2">
+        <a class="wm-btn-primary" asp-action="Stocktakes" asp-route-export="excel"
+           asp-route-from="@ViewBag.From" asp-route-to="@ViewBag.To"
+           asp-route-warehouseId="@ViewBag.SelectedWarehouse" asp-route-status="@ViewBag.Status">
+            <i class="bi bi-file-earmark-excel"></i> Xuất Excel
+        </a>
+    </div>
+</div>
+
+<div class="wm-filter-bar">
+    <form method="get" class="wm-d-flex wm-gap-2 wm-flex-1">
+        <label class="d-flex align-items-center">Từ ngày:</label>
+        <input type="date" name="from" class="form-control" value="@ViewBag.From" style="width: auto;" />
+        <label class="d-flex align-items-center">Đến ngày:</label>
+        <input type="date" name="to" class="form-control" value="@ViewBag.To" style="width: auto;" />
+        <select name="warehouseId" class="form-select" style="width: auto;">
+            <option value="">Tất cả kho</option>
+            @foreach (var w in ViewBag.Warehouses)
+            {
+                <option value="@w.Id" selected="@(ViewBag.SelectedWarehouse == w.Id)">@w.Code - @w.Name</option>
+            }
+        </select>
+        <select name="status" class="form-select" style="width: auto;">
+            <option value="">Tất cả</option>
+            @foreach (var s in Enum.GetValues<WarehouseManager.Models.DocumentStatus>())
+            {
+                <option value="@((int)s)" selected="@(ViewBag.Status == s)">@s</option>
+            }
+        </select>
+        <button type="submit" class="wm-btn-primary"><i class="bi bi-search"></i> Lọc</button>
+    </form>
+</div>
+
+<div class="wm-table-wrap">
+    <table class="wm-table">
+        <thead>
+            <tr>
+                <th>Mã phiếu</th>
+                <th>Ngày</th>
+                <th>Kho</th>
+                <th>Trạng thái</th>
+                <th class="wm-num">Số dòng</th>
+                <th class="wm-num">Số chênh lệch</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                var badgeClass = s.Status switch
+                {
+                    WarehouseManager.Models.DocumentStatus.Draft => "wm-badge-draft",
+                    WarehouseManager.Models.DocumentStatus.Pending => "wm-badge-pending",
+                    WarehouseManager.Models.DocumentStatus.Confirmed => "wm-badge-confirmed",
+                    _ => "wm-badge-cancelled"
+                };
+                <tr>
+                    <td>@s.Code</td>
+                    <td>@s.Date.ToString("dd/MM/yyyy")</td>
+                    <td>@s.Warehouse</td>
+                    <td><span class="wm-badge @badgeClass">@s.Status</span></td>
+                    <td class="wm-num">@s.LineCount</td>
+                    <td class="wm-num @(s.DiffCount > 0 ? "wm-text-warning" : "")">@s.DiffCount</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" class="fw-bold text-end">TỔNG CỘNG</td>
+                <td></td>
+                <td class="wm-num fw-bold">@Model.Sum(s => s.LineCount)</td>
+                <td class="wm-num fw-bold">@Model.Sum(s => s.DiffCount)</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="wm-empty"><i class="bi bi-clipboard-check"></i><p>Không có dữ liệu</p></div>
+}
+
+
+
+
+

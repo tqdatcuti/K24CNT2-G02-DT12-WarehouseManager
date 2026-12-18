@@ -1,0 +1,133 @@
+@model dynamic
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Tổng quan kho</h1>
+</div>
+
+<div class="wm-cards">
+    <div class="wm-card wm-card-primary">
+        <div class="wm-card-label">Tổng số kho</div>
+        <div class="wm-card-value">@ViewBag.WarehouseCount</div>
+    </div>
+    <div class="wm-card wm-card-success">
+        <div class="wm-card-label">Mặt hàng đang quản lý</div>
+        <div class="wm-card-value">@ViewBag.ItemCount</div>
+    </div>
+    <div class="wm-card wm-card-warning">
+        <div class="wm-card-label">Phiếu nhập tháng này</div>
+        <div class="wm-card-value">@ViewBag.ReceiptsMonth</div>
+    </div>
+    <div class="wm-card wm-card-violet">
+        <div class="wm-card-label">Phiếu xuất tháng này</div>
+        <div class="wm-card-value">@ViewBag.IssuesMonth</div>
+    </div>
+</div>
+
+<div class="wm-cards">
+    <div class="wm-card wm-card-danger">
+        <div class="wm-card-label">Điều chuyển tháng này</div>
+        <div class="wm-card-value">@ViewBag.TransfersMonth</div>
+    </div>
+    <div class="wm-card wm-card-primary">
+        <div class="wm-card-label">Kiểm kê tháng này</div>
+        <div class="wm-card-value">@ViewBag.StocktakesMonth</div>
+    </div>
+    <div class="wm-card wm-card-warning">
+        <div class="wm-card-label">Cảnh báo tồn thấp</div>
+        <div class="wm-card-value">@ViewBag.LowStockCount</div>
+    </div>
+    <div class="wm-card wm-card-success">
+        <div class="wm-card-label">Trạng thái</div>
+        <div class="wm-card-value">
+            <span class="wm-badge wm-badge-confirmed">Bình thường</span>
+        </div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem;">
+    <div class="wm-card">
+        <h3 style="margin: 0 0 1rem; font-size: 1rem; font-weight: 600;">Mặt hàng biến động nhiều nhất tháng này</h3>
+        @if (ViewBag.TopItems is List<WarehouseManager.Services.ReportService.TopItemRow> topItems && topItems.Count > 0)
+        {
+            <div class="wm-table-wrap">
+                <table class="wm-table">
+                    <thead>
+                        <tr>
+                            <th>Mã hàng</th>
+                            <th>Tên hàng</th>
+                            <th>Nhập</th>
+                            <th>Xuất</th>
+                            <th>Ròng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in topItems)
+                        {
+                            <tr>
+                                <td>@item.ItemCode</td>
+                                <td>@item.ItemName</td>
+                                <td class="wm-num">@item.TotalIn.ToString("N2")</td>
+                                <td class="wm-num">@item.TotalOut.ToString("N2")</td>
+                                <td class="wm-num @(item.NetChange >= 0 ? "wm-text-success" : "wm-text-danger")">@item.NetChange.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="wm-empty"><i class="bi bi-graph-up"></i><p>Chưa có dữ liệu</p></div>
+        }
+    </div>
+
+    <div class="wm-card">
+        <h3 style="margin: 0 0 1rem; font-size: 1rem; font-weight: 600;">Cảnh báo tồn kho thấp (Top 5)</h3>
+        @if (ViewBag.LowStockItems is List<WarehouseManager.Services.ReportService.LowStockRow> lowStock && lowStock.Count > 0)
+        {
+            <div class="wm-table-wrap">
+                <table class="wm-table">
+                    <thead>
+                        <tr>
+                            <th>Kho</th>
+                            <th>Mã hàng</th>
+                            <th>Tên hàng</th>
+                            <th>Tồn khả dụng</th>
+                            <th>Tối thiểu</th>
+                            <th>Thiếu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in lowStock)
+                        {
+                            <tr>
+                                <td>@item.WarehouseCode</td>
+                                <td>@item.ItemCode</td>
+                                <td>@item.ItemName</td>
+                                <td class="wm-num wm-text-danger">@item.Quantity.ToString("N2")</td>
+                                <td class="wm-num">@item.MinStock.ToString("N2")</td>
+                                <td class="wm-num wm-text-danger fw-bold">@item.Shortage.ToString("N2")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="wm-empty"><i class="bi bi-check-circle"></i><p>Tất cả mặt hàng đều đủ tồn kho</p></div>
+        }
+    </div>
+</div>
+
+<div class="wm-card" style="margin-top: 1.5rem;">
+    <h3 style="margin: 0 0 1rem; font-size: 1rem; font-weight: 600;">Thao tác nhanh</h3>
+    <div class="wm-d-flex wm-gap-3" style="flex-wrap: wrap;">
+        <a class="wm-btn-primary" asp-controller="Receipts" asp-action="Create"><i class="bi bi-download"></i> Tạo phiếu nhập</a>
+        <a class="wm-btn-primary" asp-controller="Issues" asp-action="Create"><i class="bi bi-upload"></i> Tạo phiếu xuất</a>
+        <a class="wm-btn-primary" asp-controller="Transfers" asp-action="Create"><i class="bi bi-arrow-left-right"></i> Tạo điều chuyển</a>
+        <a class="wm-btn-primary" asp-controller="Stocktakes" asp-action="Create"><i class="bi bi-clipboard-check"></i> Tạo kiểm kê</a>
+        <a class="wm-btn-ghost" asp-controller="Stock" asp-action="Index"><i class="bi bi-boxes"></i> Xem tồn kho</a>
+        <a class="wm-btn-ghost" asp-controller="Reports" asp-action="Index"><i class="bi bi-graph-up"></i> Xem báo cáo</a>
+    </div>
+</div>

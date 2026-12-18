@@ -1,0 +1,38 @@
+@model WarehouseManager.Models.Warehouse
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Tạo kho mới</h1>
+    <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-arrow-left"></i> Quay lại</a>
+</div>
+
+<form method="post">
+    <div class="wm-card">
+        <div class="wm-form-grid">
+            <label>Mã kho <span class="text-danger">*</span></label>
+            <input type="text" asp-for="Code" class="form-control" maxlength="20" required />
+
+            <label>Tên kho <span class="text-danger">*</span></label>
+            <input type="text" asp-for="Name" class="form-control" maxlength="150" required />
+
+            <label>Địa chỉ</label>
+            <textarea asp-for="Address" class="form-control" rows="2" maxlength="250"></textarea>
+
+            <label>Kho mặc định</label>
+            <div class="form-check">
+                <input type="checkbox" asp-for="IsDefault" class="form-check-input" />
+                <label class="form-check-label">Đặt làm kho mặc định</label>
+            </div>
+
+            <label>Trạng thái</label>
+            <div class="form-check">
+                <input type="checkbox" asp-for="IsActive" class="form-check-input" checked />
+                <label class="form-check-label">Hoạt động</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="wm-form-actions">
+        <button type="submit" class="wm-btn-primary"><i class="bi bi-save"></i> Tạo kho</button>
+        <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-x-circle"></i> Hủy</a>
+    </div>
+</form>

@@ -1,0 +1,35 @@
+@* ============================================================
+   WarehouseManager - Partial đăng nhập/đăng xuất
+   Người thực hiện: Tống Quang Đạt – MSSV 2410900022
+   ============================================================ *@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<ul class="navbar-nav ms-auto align-items-center">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var currentUser = await UserManager.GetUserAsync(User);
+        var roles = currentUser != null ? await UserManager.GetRolesAsync(currentUser) : [];
+        <li class="nav-item wm-user me-2">
+            <i class="bi bi-person-circle"></i>
+            <span>@User.Identity?.Name</span>
+            @if (roles.Count > 0)
+            {
+                <span class="wm-badge wm-badge-primary">@roles[0]</span>
+            }
+        </li>
+        <li class="nav-item">
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout"
+                  asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post">
+                <button type="submit" class="wm-logout-btn"><i class="bi bi-box-arrow-right"></i> Đăng xuất</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link wm-login-link" asp-area="Identity" asp-page="/Account/Login"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</a>
+        </li>
+    }
+</ul>

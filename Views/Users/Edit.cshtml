@@ -1,0 +1,45 @@
+@model dynamic
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Sửa tài khoản</h1>
+    <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-arrow-left"></i> Quay lại</a>
+</div>
+
+<form method="post">
+    <input type="hidden" name="id" value="@ViewBag.UserId" />
+
+    <div class="wm-card">
+        <div class="wm-form-grid">
+            <label>Vai trò <span class="text-danger">*</span></label>
+            <select name="role" class="form-select" required>
+                <option value="">Chọn vai trò</option>
+                @foreach (var r in ViewBag.Roles)
+                {
+                    <option value="@r" selected="@(r == ViewBag.CurrentRole)">@r</option>
+                }
+            </select>
+
+            <label>Họ tên <span class="text-danger">*</span></label>
+            <input type="text" name="fullName" class="form-control" required maxlength="100" value="@ViewBag.FullName" />
+
+            <label>Trạng thái</label>
+            <div class="form-check">
+                <input type="checkbox" name="isActive" class="form-check-input" @(ViewBag.IsActive ? "checked" : "") />
+                <label class="form-check-label">Hoạt động</label>
+            </div>
+
+            <label>Mật khẩu mới (để trống nếu không đổi)</label>
+            <input type="password" name="newPassword" class="form-control" minlength="6" placeholder="Nhập mật khẩu mới" />
+        </div>
+    </div>
+
+    <div class="wm-form-actions">
+        <button type="submit" class="wm-btn-primary"><i class="bi bi-save"></i> Lưu thay đổi</button>
+        <a class="wm-btn-ghost" asp-action="Index"><i class="bi bi-x-circle"></i> Hủy</a>
+    </div>
+</form>
+
+
+
+
+

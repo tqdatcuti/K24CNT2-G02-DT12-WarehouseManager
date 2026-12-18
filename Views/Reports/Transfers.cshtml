@@ -1,0 +1,99 @@
+@model List<WarehouseManager.Services.ReportService.TransferSummaryRow>
+
+<div class="wm-page-head">
+    <h1 class="wm-page-title">Báo cáo Điều chuyển kho</h1>
+    <div class="wm-d-flex wm-gap-2">
+        <a class="wm-btn-primary" asp-action="Transfers" asp-route-export="excel"
+           asp-route-from="@ViewBag.From" asp-route-to="@ViewBag.To"
+           asp-route-fromWarehouseId="@ViewBag.SelectedFromWarehouse" asp-route-toWarehouseId="@ViewBag.SelectedToWarehouse"
+           asp-route-status="@ViewBag.Status">
+            <i class="bi bi-file-earmark-excel"></i> Xuất Excel
+        </a>
+    </div>
+</div>
+
+<div class="wm-filter-bar">
+    <form method="get" class="wm-d-flex wm-gap-2 wm-flex-1">
+        <label class="d-flex align-items-center">Từ ngày:</label>
+        <input type="date" name="from" class="form-control" value="@ViewBag.From" style="width: auto;" />
+        <label class="d-flex align-items-center">Đến ngày:</label>
+        <input type="date" name="to" class="form-control" value="@ViewBag.To" style="width: auto;" />
+        <select name="fromWarehouseId" class="form-select" style="width: auto;">
+            <option value="">Kho nguồn: Tất cả</option>
+            @foreach (var w in ViewBag.Warehouses)
+            {
+                <option value="@w.Id" selected="@(ViewBag.SelectedFromWarehouse == w.Id)">@w.Code - @w.Name</option>
+            }
+        </select>
+        <select name="toWarehouseId" class="form-select" style="width: auto;">
+            <option value="">Kho đích: Tất cả</option>
+            @foreach (var w in ViewBag.Warehouses)
+            {
+                <option value="@w.Id" selected="@(ViewBag.SelectedToWarehouse == w.Id)">@w.Code - @w.Name</option>
+            }
+        </select>
+        <select name="status" class="form-select" style="width: auto;">
+            <option value="">Tất cả</option>
+            @foreach (var s in Enum.GetValues<WarehouseManager.Models.DocumentStatus>())
+            {
+                <option value="@((int)s)" selected="@(ViewBag.Status == s)">@s</option>
+            }
+        </select>
+        <button type="submit" class="wm-btn-primary"><i class="bi bi-search"></i> Lọc</button>
+    </form>
+</div>
+
+<div class="wm-table-wrap">
+    <table class="wm-table">
+        <thead>
+            <tr>
+                <th>Mã phiếu</th>
+                <th>Ngày</th>
+                <th>Kho nguồn</th>
+                <th>Kho đích</th>
+                <th>Trạng thái</th>
+                <th class="wm-num">Số dòng</th>
+                <th class="wm-num">Tổng SL</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                var badgeClass = t.Status switch
+                {
+                    WarehouseManager.Models.DocumentStatus.Draft => "wm-badge-draft",
+                    WarehouseManager.Models.DocumentStatus.Pending => "wm-badge-pending",
+                    WarehouseManager.Models.DocumentStatus.Confirmed => "wm-badge-confirmed",
+                    _ => "wm-badge-cancelled"
+                };
+                <tr>
+                    <td>@t.Code</td>
+                    <td>@t.Date.ToString("dd/MM/yyyy")</td>
+                    <td>@t.FromWarehouse</td>
+                    <td>@t.ToWarehouse</td>
+                    <td><span class="wm-badge @badgeClass">@t.Status</span></td>
+                    <td class="wm-num">@t.LineCount</td>
+                    <td class="wm-num">@t.TotalQty.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" class="fw-bold text-end">TỔNG CỘNG</td>
+                <td></td>
+                <td class="wm-num fw-bold">@Model.Sum(t => t.LineCount)</td>
+                <td class="wm-num fw-bold">@Model.Sum(t => t.TotalQty).ToString("N2")</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="wm-empty"><i class="bi bi-arrow-left-right"></i><p>Không có dữ liệu</p></div>
+}
+
+
+
+
+
